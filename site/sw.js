@@ -1,6 +1,6 @@
 // Offline support only: no push, no badges, no background sync.
-const SHELL = "tantana-shell-v16";
-const FILES = ["./", "index.html", "manifest.json", "logo.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png",
+const SHELL = "tantana-shell-v18";
+const FILES = ["./", "index.html", "manifest.json", "logo.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "paper-grain.png", "paper-stain.png",
   "fonts/old-standard-tt-latin-400-italic.woff2", "fonts/old-standard-tt-latin-400-normal.woff2", "fonts/old-standard-tt-latin-700-normal.woff2"];
 
 self.addEventListener("install", e => {

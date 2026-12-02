@@ -33,20 +33,21 @@
   --font:"Old Standard TT","Iowan Old Style","Palatino Linotype",Georgia,serif;
   --fs-s:13px; --fs-m:18px; --fs-l:28px; --fs-xl:36px;
   --s1:8px; --s2:16px; --s3:24px; --s4:32px;
-  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .28  0 0 0 0 .20  0 0 0 0 .10  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
-  --stain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='s'><feTurbulence type='fractalNoise' baseFrequency='.006 .009' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .40  0 0 0 0 .18  0 0 0 .5 -.08'/></filter><rect width='100%' height='100%' filter='url(%23s)'/></svg>");
+  --grain:url(paper-grain.png);
+  --stain:url(paper-stain.png);
   --edge:rgba(96,62,20,.20);
   --lift:0 1px 2px rgba(40,26,8,.14),0 18px 30px -18px rgba(40,26,8,.55);
+  --lift-s:0 1px 2px rgba(40,26,8,.18);
   color-scheme:light;
 }
 
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
+html,body{height:100%;margin:0;touch-action:none}
 body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:none;
-  background:var(--paper);background-image:var(--stain),var(--grain);color:var(--ink);
+  background-color:var(--paper);background-image:radial-gradient(ellipse at 50% 45%,transparent 55%,var(--edge) 100%),var(--stain),var(--grain);
+  background-size:100% 100%,100% 100%,160px 160px;background-repeat:no-repeat,no-repeat,repeat;color:var(--ink);
   font:400 var(--fs-m)/1.5 var(--font);font-synthesis:none;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   padding:env(safe-area-inset-top) max(var(--s3),env(safe-area-inset-right)) env(safe-area-inset-bottom) max(var(--s3),env(safe-area-inset-left))}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 45%,transparent 55%,var(--edge) 100%)}
 .mast,main{position:relative;z-index:1;width:100%;max-width:560px;margin-inline:auto}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -74,17 +75,18 @@ small,.s{font-size:var(--fs-s)}
 main{flex:1;min-height:0;display:flex;flex-direction:column;padding:var(--s3) 0 var(--s1)}
 .deck{position:relative;flex:1;min-height:340px;max-height:620px;margin-bottom:var(--s4);touch-action:none}
 .card{position:absolute;inset:0;display:flex;flex-direction:column;padding:var(--s3) 20px var(--s2);
-  background-color:var(--sheet);background-image:var(--grain);border-radius:3px;box-shadow:var(--lift);
+  background-color:var(--sheet);background-image:var(--grain);border-radius:3px;box-shadow:var(--lift-s);
   transform-origin:50% 100%;user-select:none;-webkit-user-select:none;touch-action:none;
-  transition:transform .4s cubic-bezier(.22,.8,.24,1),opacity .3s ease}
+  transition:transform var(--dur,.28s) cubic-bezier(.2,.85,.25,1),opacity var(--dur,.28s) ease}
 .deck.dragging .card{transition:none}
 .deck.dragging{cursor:grabbing}
 /* where each card sits, relative to the one you are reading */
-.card[data-pos="0"]{transform:none;opacity:1;z-index:3}
+.card[data-pos="0"]{transform:none;opacity:1;z-index:3;box-shadow:var(--lift)}
 .card[data-pos="1"]{transform:translateY(12px) scale(.95);opacity:1;z-index:2}
 .card[data-pos="2"]{transform:translateY(24px) scale(.90);opacity:1;z-index:1}
-.card[data-pos="far"],.card:not([data-pos]){transform:translateY(40px) scale(.86);opacity:0;z-index:0}
-.card[data-pos="-1"]{transform:translateX(135%) rotate(10deg);opacity:0;z-index:4;pointer-events:none}
+.card[data-pos="far"],.card:not([data-pos]){transform:translateY(40px) scale(.86);opacity:0;z-index:0;visibility:hidden}
+.card[data-pos="-1"]{transform:translateX(135%) rotate(10deg);opacity:0;z-index:4;pointer-events:none;visibility:hidden;
+  transition:transform var(--dur,.28s) cubic-bezier(.2,.85,.25,1),opacity var(--dur,.28s) ease,visibility 0s linear var(--dur,.28s)}
 
 .meta{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);font-size:var(--fs-s)}
 .sec{font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
@@ -279,7 +281,6 @@ function start(){
   cards = [...deck.map(storyCard), endCard()];
   $("#deck").append(...cards);
   $("#prev").onclick = () => go(-1); $("#next").onclick = () => go(1);
-  drag($("#deck"));
   fit();
   requestAnimationFrame(() => requestAnimationFrame(layout));   // cards "deal" in from below
 }
@@ -317,55 +318,59 @@ function go(d){
 }
 
 /* ---------- Swipe ----------
-   The deck takes every touch (touch-action:none), so a swipe works at any angle and
-   never gets cancelled by the browser's own scrolling. Right = next, left = back.
-   While you drag, the card under it grows toward the front, so you see the next story arrive. */
-function drag(el){
-  let id = null, x0 = 0, y0 = 0, t0 = 0, dx = 0, on = false;
-  const width = () => el.clientWidth || 320;
+   Right = next, left = back. The whole screen under the masthead is the swipe area (not just the card),
+   and touch-action:none hands every touch to this code, so it works at any angle and the browser never
+   cancels it to scroll. While you drag, the card under yours grows forward so you see the next story arrive. */
+function initSwipe(){
+  let id = null, x0 = 0, y0 = 0, t0 = 0, dx = 0, dy = 0, w = 320, on = false, raf = 0, deckEl = null;
 
-  function paint(dx, dy){
-    const w = width(), last = i >= cards.length - 1;
+  function paint(){
+    raf = 0;
+    const last = i >= cards.length - 1;
     const x = ((dx > 0 && last) || (dx < 0 && i === 0)) ? dx * .22 : dx;      // rubber band at the ends
     const cur = cards[i], nxt = cards[i+1], nx2 = cards[i+2], prv = cards[i-1];
     if (x < 0 && prv) {                                                       // swipe left = back: the previous card slides in from the right
       const q = Math.min(1, -x / (w * .9));
+      prv.style.visibility = "visible";
       prv.style.transform = `translateX(${(1 - q) * 1.35 * w}px) rotate(${10 * (1 - q)}deg)`;
       prv.style.opacity = .35 + .65 * q;
       cur.style.transform = ""; cur.style.opacity = "";
     } else {                                                                  // swipe right = next: this card follows the finger
       const p = Math.min(1, Math.abs(x) / (w * .7));
-      cur.style.transform = `translate(${x}px,${Math.abs(x) * .05 + dy * .12}px) rotate(${x / 24}deg)`;
+      cur.style.transform = `translate(${x}px,${Math.abs(x) * .05 + dy * .12}px) rotate(${x / 28}deg)`;
       if (x > 0 && nxt) nxt.style.transform = `translateY(${12 * (1 - p)}px) scale(${.95 + .05 * p})`;
       if (x > 0 && nx2) nx2.style.transform = `translateY(${24 - 12 * p}px) scale(${.90 + .05 * p})`;
     }
   }
-  function release(commitDir){
-    el.classList.remove("dragging");
-    cards.forEach(c => { c.style.transform = ""; c.style.opacity = ""; });   // transitions carry each card to its place
-    if (commitDir) go(commitDir);
-  }
 
-  el.onpointerdown = e => {
-    if (id !== null || e.button > 0 || e.target.closest("button") || !cards[i].contains(e.target)) return;
-    id = e.pointerId; x0 = e.clientX; y0 = e.clientY; t0 = performance.now(); dx = 0; on = false;
-  };
-  el.onpointermove = e => {
+  document.addEventListener("pointerdown", e => {
+    deckEl = $("#deck");
+    if (id !== null || e.button > 0 || !deckEl || e.target.closest("button, a, #howto, #splash, .mast")) return;
+    id = e.pointerId; x0 = e.clientX; y0 = e.clientY; t0 = performance.now(); dx = dy = 0; on = false;
+    w = deckEl.clientWidth || 320;                                            // measured once, not on every move
+  });
+  document.addEventListener("pointermove", e => {
     if (e.pointerId !== id) return;
-    dx = e.clientX - x0;
-    if (!on) { if (Math.abs(dx) < 6) return; on = true; try { el.setPointerCapture(id); } catch {} el.classList.add("dragging"); }
-    paint(dx, e.clientY - y0);
-  };
+    dx = e.clientX - x0; dy = e.clientY - y0;
+    if (!on) {
+      if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy) * .4) return;      // ignore taps and mostly-vertical drags
+      on = true; try { document.body.setPointerCapture(id); } catch {} deckEl.classList.add("dragging");
+    }
+    if (!raf) raf = requestAnimationFrame(paint);                             // at most one repaint per frame
+  });
   const up = e => {
     if (e.pointerId !== id) return;
     id = null;
     if (!on) return;
-    on = false;
+    on = false; if (raf) { cancelAnimationFrame(raf); raf = 0; }
     const speed = Math.abs(dx) / Math.max(1, performance.now() - t0);
-    const commit = e.type !== "pointercancel" && (Math.abs(dx) > width() * .22 || (speed > .45 && Math.abs(dx) > 24));
-    release(commit ? (dx > 0 ? 1 : -1) : 0);
+    const commit = e.type !== "pointercancel" && (Math.abs(dx) > w * .15 || (speed > .3 && Math.abs(dx) > 14));
+    deckEl.classList.remove("dragging");
+    deckEl.style.setProperty("--dur", speed > .9 ? ".16s" : speed > .45 ? ".22s" : ".3s");   // a harder flick settles faster
+    cards.forEach(c => { c.style.transform = ""; c.style.opacity = ""; c.style.visibility = ""; });
+    if (commit) go(dx > 0 ? 1 : -1);
   };
-  el.onpointerup = up; el.onpointercancel = up;
+  document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up);
 }
 addEventListener("keydown", e => {
   if (!cards.length || !$("#deck")) return;
@@ -393,6 +398,7 @@ $("#howto-ok").onclick = () => { howto.hidden = true; };
 howto.onclick = e => { if (e.target === howto) howto.hidden = true; };
 addEventListener("keydown", e => { if (e.key === "Escape") howto.hidden = true; });
 
+initSwipe();
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
 load();
 </script>
