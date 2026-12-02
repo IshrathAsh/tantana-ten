@@ -3,63 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#14161a">
+<meta name="theme-color" content="#eadfc6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1713" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Tantana Ten</title>
 <style>
-:root{--bg:#f4f1ea;--card:#fff;--ink:#1b1d21;--mute:#6b6f76;--acc:#2f5bea;--line:#e2ded3}
-@media (prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1f2228;--ink:#eceae4;--mute:#9a9fa8;--acc:#7c9bff;--line:#2d3139}}
+/* Old-newspaper look: newsprint paper, black ink, serif type, ruled lines.
+   Dark mode = "night edition" (sepia paper, cream ink).
+   The logo is a CSS mask, so it is re-inked automatically in both editions. */
+:root{--bg:#eadfc6;--paper:#f4ecd8;--ink:#1c1812;--mute:#6a5f4b;--line:#b9aa88;--acc:#8a1c1c;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .27  0 0 0 0 .15  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1713;--paper:#251f18;--ink:#eadcbf;--mute:#a39579;--line:#4d4334;--acc:#d9a35f}}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+body{background:var(--bg) var(--grain);color:var(--ink);
+  font:17px/1.5 Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;
   display:flex;flex-direction:column;overflow:hidden;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 0;min-height:56px}
-h1{font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mute)}
-.chip:focus-visible,.cat:focus-visible,.nav:focus-visible,.go:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+i{font-style:normal}
+
+/* The logo, inked from logo.png */
+.logo{display:block;width:min(100%,330px);aspect-ratio:1400/461;margin:0;background:var(--ink);
+  -webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat}
+
+/* Masthead */
+.mast{max-width:560px;width:100%;margin:10px auto 0;border-top:4px double var(--ink);border-bottom:1px solid var(--ink);padding:6px 0 8px;text-align:center}
+.mast-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);min-height:22px}
+.brand{display:flex;justify-content:center;align-items:center;margin:4px 0 2px}
+.brand .logo{width:min(78%,300px)}
+.tag{font-size:12px;font-style:italic;color:var(--mute)}
+#change{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--ink);padding:0 0 1px}
+
 main{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:520px;width:100%;margin:0 auto;min-height:0}
-.dots{display:flex;gap:6px;justify-content:center;margin:0 0 16px}
-.dots i{width:100%;max-width:36px;height:3px;border-radius:2px;background:var(--line)}
+.dots{display:flex;gap:4px;justify-content:center;margin:0 0 12px}
+.dots i{flex:1;max-width:40px;height:2px;background:var(--line);transform-origin:left}
 .dots i.on{background:var(--ink)}
-.stage{position:relative;flex:0 1 460px;min-height:300px;touch-action:pan-y}
-.card{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 24px;
-  display:flex;flex-direction:column;box-shadow:0 8px 30px rgba(0,0,0,.07);user-select:none;will-change:transform;
-  transition:transform .25s ease,opacity .25s ease}
-.card.drag{transition:none}
-.card .n{font-size:13px;color:var(--mute);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.hype{font-size:13px;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
-.hype b{letter-spacing:1px}
-.hype .off{opacity:.2}.card h2{font-size:23px;line-height:1.25;margin:0 0 14px;font-weight:650}
-.card p{margin:0;color:var(--ink);opacity:.85;overflow:auto;flex:1}
-.card .src{margin-top:16px;font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:12px;align-items:center}
-.card .cp{color:var(--mute);font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;white-space:nowrap}
-.hint{text-align:center;color:var(--mute);font-size:13px;margin-top:16px;min-height:20px}
-.navrow{display:flex;justify-content:space-between;margin-top:6px}
-.nav{padding:10px 16px;color:var(--mute);border-radius:12px}
+
+/* The card is a newspaper clipping, with the rest of the paper stacked underneath */
+.stage{position:relative;flex:0 1 470px;min-height:300px;margin-bottom:22px;touch-action:pan-y}
+.ghost,.card{position:absolute;inset:0;background:var(--paper) var(--grain);border:1px solid var(--ink);border-radius:2px}
+.ghost{box-shadow:3px 3px 0 rgba(28,24,18,.12)}
+.g1{transform:translateY(9px) scale(.965) rotate(-1.2deg);z-index:1}
+.g2{transform:translateY(18px) scale(.93) rotate(1.4deg);z-index:0}
+.card{z-index:2;border-top:5px double var(--ink);padding:16px 20px 14px;display:flex;flex-direction:column;
+  box-shadow:4px 4px 0 rgba(28,24,18,.18);user-select:none;will-change:transform;transition:transform .25s ease,opacity .25s ease}
+.card.drag{transition:none;box-shadow:10px 12px 0 rgba(28,24,18,.14)}
+.card .n{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;
+  border-bottom:1px solid var(--line);padding-bottom:8px}
+.hype{color:var(--ink);border:1px solid var(--ink);padding:1px 7px;white-space:nowrap;letter-spacing:.1em}
+.hype b{font-weight:400;letter-spacing:1px}
+.st{display:inline-block}
+.st.off{opacity:.25}
+.card h2{font:700 25px/1.12 "Didot","Bodoni 72","Playfair Display",Georgia,"Times New Roman",serif;margin:0 0 12px;letter-spacing:-.01em}
+.card p{margin:0;flex:1;overflow:auto;text-align:justify;hyphens:auto;-webkit-hyphens:auto;font-size:16.5px;line-height:1.5}
+.card p::first-letter{float:left;font:700 3.1em/.82 Georgia,serif;padding:4px 7px 0 0}
+.card .src{margin-top:12px;border-top:1px solid var(--line);padding-top:8px;font-size:12px;font-style:italic;color:var(--mute);display:flex;justify-content:space-between;gap:12px;align-items:center}
+.card .cp{font-size:12px;font-style:italic;color:var(--ink);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+
+.hint{text-align:center;color:var(--mute);font-size:12px;font-style:italic;margin-top:4px;min-height:18px}
+.navrow{display:flex;justify-content:space-between;margin-top:4px}
+.nav{padding:10px 4px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
 .nav:disabled{opacity:.25;cursor:default}
+
+/* Section picker + end screen */
 .center{text-align:center}
-.center h2{font-size:28px;margin:0 0 8px}
-.center p{color:var(--mute);margin:0 0 24px}
-.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 20px}
-.cat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;font-weight:600}
-.cat[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
-.go{background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 20px;font-weight:650;width:100%}
+.center h2{font:700 28px/1.1 "Didot","Bodoni 72","Playfair Display",Georgia,serif;margin:0 0 8px}
+.center p{color:var(--mute);font-style:italic;margin:0 0 18px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:4px 0 20px;border-top:1px solid var(--ink);border-left:1px solid var(--ink)}
+.cat{border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:14px;text-align:left;font-size:13px;letter-spacing:.12em;text-transform:uppercase;transition:background .2s,color .2s}
+.cat[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.go{background:var(--ink);color:var(--bg);padding:14px 20px;letter-spacing:.14em;text-transform:uppercase;font-size:13px;width:100%;border-radius:2px}
 .go:disabled{opacity:.3}
-.sr{position:absolute;left:-9999px}
+.thirty{display:inline-block;font-size:26px;letter-spacing:.3em;margin:0 0 14px;transform:rotate(-4deg)}
+
+/* Splash: the logo is "printed" once per visit */
+#splash{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:14px;
+  background:var(--bg) var(--grain);transition:opacity .45s ease}
+#splash.out{opacity:0;pointer-events:none}
+#splash .logo{width:min(84vw,480px)}
+.splash-tag{font-size:13px;font-style:italic;color:var(--mute)}
+
+/* ---------- Motion (off when the phone asks for reduced motion) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  #splash .logo{animation:ink 1.15s cubic-bezier(.65,0,.25,1) backwards}
+  .splash-tag{animation:rise .6s .95s backwards}
+  /* the next clipping rises from the stack */
+  .card.enter{animation:deal .42s cubic-bezier(.2,.9,.25,1.12) backwards}
+  .card.first{animation:dealFirst .65s cubic-bezier(.2,.9,.25,1.05) backwards}
+  .card.enter h2,.card.first h2{animation:rise .5s .12s backwards}
+  .card.enter p,.card.first p{animation:rise .5s .2s backwards}
+  .card.enter .st:not(.off),.card.first .st:not(.off){animation:stamp .34s calc(.38s + var(--d)) cubic-bezier(.2,1.6,.4,1) backwards}
+  .ghost{transition:transform .3s ease}
+  .dots i.cur{animation:grow .5s ease backwards}
+  .cat{animation:rise .4s calc(var(--k) * 45ms) backwards}
+  .thirty{animation:thud .6s .1s cubic-bezier(.2,.9,.3,1.25) backwards}
+  .center h2.late,.center p.late{animation:rise .5s .55s backwards}
+  .nav,.go,.cat{transition:transform .12s ease,opacity .2s}
+  .nav:active,.go:active,.cat:active{transform:scale(.96)}
+}
+@keyframes ink{from{clip-path:inset(0 100% 0 0);opacity:.15}to{clip-path:inset(0 0 0 0);opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes deal{from{transform:translateY(9px) scale(.965) rotate(-1.2deg);opacity:.75}to{transform:none;opacity:1}}
+@keyframes dealFirst{from{transform:translateY(70px) scale(.95) rotate(2.2deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes stamp{from{transform:scale(2.7) rotate(-28deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+@keyframes thud{0%{transform:scale(3.2) rotate(-16deg);opacity:0;filter:blur(3px)}55%{opacity:1}100%{transform:scale(1) rotate(-4deg);filter:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <h1 id="title">Tantana Ten</h1>
-  <button class="chip" id="change" hidden>Topics</button>
+<div id="splash" aria-hidden="true"><div class="logo"></div><div class="splash-tag">Ten stories. Then you're done.</div></div>
+<script>
+// Show the splash once per visit, and never when reduced motion is requested.
+try { if (sessionStorage.getItem("seen") || matchMedia("(prefers-reduced-motion: reduce)").matches) document.getElementById("splash").remove(); else sessionStorage.setItem("seen", "1"); } catch {}
+</script>
+<header class="mast">
+  <div class="mast-top"><span id="edition"></span><button id="change" hidden>Sections</button></div>
+  <div class="brand"><h1 class="logo" id="title" role="img" aria-label="Tantana Ten"></h1></div>
+  <div class="tag">Ten stories. Then you're done.</div>
 </header>
 <main id="main" aria-live="polite"></main>
 <script>
 const $ = s => document.querySelector(s);
-const main = $("#main"), changeBtn = $("#change");
+const main = $("#main"), changeBtn = $("#change"), splash = $("#splash");
 let data = null, picked = [], deck = [], i = 0;
 
 const store = {
@@ -67,29 +136,44 @@ const store = {
   set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmtDate = d => d.toLocaleDateString([], {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+const buzz = () => { try { navigator.vibrate && navigator.vibrate(8); } catch {} };
+
+// Resolves when the splash has finished (immediately if there is none).
+const splashDone = new Promise(res => {
+  if (!splash) return res();
+  let done = false;
+  const hide = () => { if (done) return; done = true; splash.classList.add("out"); setTimeout(() => { splash.remove(); res(); }, 450); };
+  splash.onclick = hide; setTimeout(hide, 2100);
+});
+
+$("#edition").textContent = fmtDate(new Date());
 
 async function load(){
   try {
     const r = await fetch("data.json", {cache:"no-cache"});
     data = await r.json();
   } catch {
+    await splashDone;
     main.innerHTML = `<div class="center"><h2>Can't load stories</h2><p>Check your connection and reopen.</p></div>`;
     return;
   }
+  $("#edition").textContent = fmtDate(new Date(data.generated));
   picked = (store.get("topics") || []).filter(t => data.categories[t]);
+  await splashDone;
   picked.length ? start() : chooser();
 }
 
 function chooser(){
   changeBtn.hidden = true;
   const names = Object.keys(data.categories).filter(c => data.categories[c].length);
-  main.innerHTML = `<div class="center"><h2>What do you want to know?</h2><p>Pick your topics. You'll get 10 cards, then you're done.</p></div>
-    <div class="cats">${names.map(n => `<button class="cat" aria-pressed="${picked.includes(n)}" data-n="${esc(n)}">${esc(n)}</button>`).join("")}</div>
-    <button class="go" id="go" ${picked.length?"":"disabled"}>Show my 10</button>`;
+  main.innerHTML = `<div class="center"><h2>Choose your sections</h2><p>Ten stories from the sections you pick. Then the paper ends.</p></div>
+    <div class="cats">${names.map((n,k) => `<button class="cat" style="--k:${k}" aria-pressed="${picked.includes(n)}" data-n="${esc(n)}">${esc(n)}</button>`).join("")}</div>
+    <button class="go" id="go" ${picked.length?"":"disabled"}>Print my ten</button>`;
   main.querySelectorAll(".cat").forEach(b => b.onclick = () => {
     const n = b.dataset.n, on = !picked.includes(n);
     picked = on ? [...picked, n] : picked.filter(x => x !== n);
-    b.setAttribute("aria-pressed", on); $("#go").disabled = !picked.length;
+    b.setAttribute("aria-pressed", on); $("#go").disabled = !picked.length; buzz();
   });
   $("#go").onclick = () => { store.set("topics", picked); start(); };
 }
@@ -108,22 +192,24 @@ function build(){
 
 function start(){
   deck = build(); i = 0; changeBtn.hidden = false;
-  render();
+  render("first");
 }
 changeBtn.onclick = chooser;
 
-function render(){
+function render(kind = "enter"){
   if (i >= deck.length) return done();
-  const s = deck[i];
-  main.innerHTML = `<div class="dots" aria-hidden="true">${deck.map((_,k)=>`<i class="${k<=i?"on":""}"></i>`).join("")}</div>
-    <div class="stage"><article class="card" id="card" tabindex="0">
-      <div class="n"><span>${i+1} of ${deck.length} · ${esc(s.topic)}</span>
-        <span class="hype" role="img" title="Carried by ${s.sources.length} source${s.sources.length>1?"s":""}: ${esc(s.sources.join(", "))}" aria-label="Hype ${s.hype||1} of 5">Hype <b>${"🔥".repeat(s.hype||1)}<span class="off">${"🔥".repeat(5-(s.hype||1))}</span></b></span></div>
+  const s = deck[i], h = Math.min(5, Math.max(1, s.hype || 1)), left = deck.length - 1 - i;
+  const stars = Array.from({length:5}, (_,k) => `<i class="st${k>=h?" off":""}" style="--d:${k*65}ms">★</i>`).join("");
+  main.innerHTML = `<div class="dots" aria-hidden="true">${deck.map((_,k)=>`<i class="${k<=i?"on":""}${k===i?" cur":""}"></i>`).join("")}</div>
+    <div class="stage">${left>1?'<div class="ghost g2"></div>':""}${left>0?'<div class="ghost g1"></div>':""}
+      <article class="card ${kind}" id="card" tabindex="0">
+      <div class="n"><span>No. ${i+1} of ${deck.length} · ${esc(s.topic)}</span>
+        <span class="hype" role="img" title="Carried by ${s.sources.length} source${s.sources.length>1?"s":""}: ${esc(s.sources.join(", "))}" aria-label="Hype ${h} of 5">Hype <b>${stars}</b></span></div>
       <h2>${esc(s.title)}</h2>
       <p>${esc(s.summary)}</p>
       <div class="src"><span>${esc(s.sources.slice(0,3).join(", "))}</span><button class="cp" id="cp" type="button">Copy source link</button></div>
     </article></div>
-    <div class="hint">${i===0?"Swipe to continue":""}</div>
+    <div class="hint">${i===0?"Swipe to turn the page":""}</div>
     <div class="navrow"><button class="nav" id="prev" ${i?"":"disabled"}>← Back</button><button class="nav" id="next">${i===deck.length-1?"Finish":"Next →"}</button></div>`;
   $("#prev").onclick = () => go(-1); $("#next").onclick = () => go(1);
   swipe($("#card"));
@@ -139,11 +225,11 @@ function render(){
   };
 }
 
-function go(d){ i = Math.max(0, i + d); render(); }
+function go(d){ i = Math.max(0, i + d); buzz(); render("enter"); }
 
 function swipe(el){
   let x0 = null, dx = 0;
-  el.onpointerdown = e => { if (e.target.closest("a")) return; x0 = e.clientX; dx = 0; el.classList.add("drag"); el.setPointerCapture(e.pointerId); };
+  el.onpointerdown = e => { if (e.target.closest("button")) return; x0 = e.clientX; dx = 0; el.classList.add("drag"); el.classList.remove("enter","first"); el.setPointerCapture(e.pointerId); };
   el.onpointermove = e => { if (x0 === null) return; dx = e.clientX - x0; el.style.transform = `translateX(${dx}px) rotate(${dx/25}deg)`; el.style.opacity = 1 - Math.min(Math.abs(dx)/500, .5); };
   const end = () => {
     if (x0 === null) return; x0 = null; el.classList.remove("drag");
@@ -164,9 +250,9 @@ addEventListener("keydown", e => {
 
 function done(){
   const when = new Date(data.generated).toLocaleString([], {weekday:"long", hour:"numeric", minute:"2-digit"});
-  main.innerHTML = `<div class="center"><h2>You're done.</h2><p>That's the news that mattered for your topics.<br>Nothing more until tomorrow.<br><small>Updated ${esc(when)}</small></p></div>
-    <button class="go" id="back">Back to the cards</button>`;
-  $("#back").onclick = () => { i = 0; render(); };
+  main.innerHTML = `<div class="center"><div class="thirty" aria-hidden="true">— 30 —</div><h2 class="late">That's the paper.</h2><p class="late">Nothing more until tomorrow's edition.<br><small>Printed ${esc(when)}</small></p></div>
+    <button class="go" id="back">Read it again</button>`;
+  $("#back").onclick = () => { i = 0; render("first"); };
 }
 
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));

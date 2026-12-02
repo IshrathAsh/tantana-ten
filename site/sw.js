@@ -1,6 +1,6 @@
 // Offline support only: no push, no badges, no background sync.
-const SHELL = "tantana-shell-v4";
-const FILES = ["./", "index.html", "manifest.json", "icon.svg", "icon-192.png", "icon-512.png"];
+const SHELL = "tantana-shell-v7";
+const FILES = ["./", "index.html", "manifest.json", "logo.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES)));
