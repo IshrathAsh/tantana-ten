@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14161a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Tantana Ten</title>
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--ink:#1b1d21;--mute:#6b6f76;--acc:#2f5bea;--line:#e2ded3}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1f2228;--ink:#eceae4;--mute:#9a9fa8;--acc:#7c9bff;--line:#2d3139}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  display:flex;flex-direction:column;overflow:hidden;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 0;min-height:56px}
+h1{font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mute)}
+.chip:focus-visible,.cat:focus-visible,.nav:focus-visible,.go:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:520px;width:100%;margin:0 auto;min-height:0}
+.dots{display:flex;gap:6px;justify-content:center;margin:0 0 16px}
+.dots i{width:100%;max-width:36px;height:3px;border-radius:2px;background:var(--line)}
+.dots i.on{background:var(--ink)}
+.stage{position:relative;flex:0 1 460px;min-height:300px;touch-action:pan-y}
+.card{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 24px;
+  display:flex;flex-direction:column;box-shadow:0 8px 30px rgba(0,0,0,.07);user-select:none;will-change:transform;
+  transition:transform .25s ease,opacity .25s ease}
+.card.drag{transition:none}
+.card .n{font-size:13px;color:var(--mute);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hype{font-size:13px;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.hype b{letter-spacing:1px}
+.hype .off{opacity:.2}.card h2{font-size:23px;line-height:1.25;margin:0 0 14px;font-weight:650}
+.card p{margin:0;color:var(--ink);opacity:.85;overflow:auto;flex:1}
+.card .src{margin-top:16px;font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:12px;align-items:center}
+.card .cp{color:var(--mute);font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.hint{text-align:center;color:var(--mute);font-size:13px;margin-top:16px;min-height:20px}
+.navrow{display:flex;justify-content:space-between;margin-top:6px}
+.nav{padding:10px 16px;color:var(--mute);border-radius:12px}
+.nav:disabled{opacity:.25;cursor:default}
+.center{text-align:center}
+.center h2{font-size:28px;margin:0 0 8px}
+.center p{color:var(--mute);margin:0 0 24px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 20px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;font-weight:600}
+.cat[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.go{background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 20px;font-weight:650;width:100%}
+.go:disabled{opacity:.3}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Tantana Ten</h1>
+  <button class="chip" id="change" hidden>Topics</button>
+</header>
+<main id="main" aria-live="polite"></main>
+<script>
+const $ = s => document.querySelector(s);
+const main = $("#main"), changeBtn = $("#change");
+let data = null, picked = [], deck = [], i = 0;
+
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+async function load(){
+  try {
+    const r = await fetch("data.json", {cache:"no-cache"});
+    data = await r.json();
+  } catch {
+    main.innerHTML = `<div class="center"><h2>Can't load stories</h2><p>Check your connection and reopen.</p></div>`;
+    return;
+  }
+  picked = (store.get("topics") || []).filter(t => data.categories[t]);
+  picked.length ? start() : chooser();
+}
+
+function chooser(){
+  changeBtn.hidden = true;
+  const names = Object.keys(data.categories).filter(c => data.categories[c].length);
+  main.innerHTML = `<div class="center"><h2>What do you want to know?</h2><p>Pick your topics. You'll get 10 cards, then you're done.</p></div>
+    <div class="cats">${names.map(n => `<button class="cat" aria-pressed="${picked.includes(n)}" data-n="${esc(n)}">${esc(n)}</button>`).join("")}</div>
+    <button class="go" id="go" ${picked.length?"":"disabled"}>Show my 10</button>`;
+  main.querySelectorAll(".cat").forEach(b => b.onclick = () => {
+    const n = b.dataset.n, on = !picked.includes(n);
+    picked = on ? [...picked, n] : picked.filter(x => x !== n);
+    b.setAttribute("aria-pressed", on); $("#go").disabled = !picked.length;
+  });
+  $("#go").onclick = () => { store.set("topics", picked); start(); };
+}
+
+// Top stories from each chosen topic, round-robin, 10 total, no repeats.
+function build(){
+  const lists = picked.map(t => data.categories[t].map(s => ({...s, topic:t})));
+  const seen = new Set(), out = [];
+  for (let r = 0; out.length < 10 && r < 10; r++)
+    for (const l of lists) {
+      const s = l[r];
+      if (s && !seen.has(s.link) && out.length < 10) { seen.add(s.link); out.push(s); }
+    }
+  return out;
+}
+
+function start(){
+  deck = build(); i = 0; changeBtn.hidden = false;
+  render();
+}
+changeBtn.onclick = chooser;
+
+function render(){
+  if (i >= deck.length) return done();
+  const s = deck[i];
+  main.innerHTML = `<div class="dots" aria-hidden="true">${deck.map((_,k)=>`<i class="${k<=i?"on":""}"></i>`).join("")}</div>
+    <div class="stage"><article class="card" id="card" tabindex="0">
+      <div class="n"><span>${i+1} of ${deck.length} · ${esc(s.topic)}</span>
+        <span class="hype" role="img" title="Carried by ${s.sources.length} source${s.sources.length>1?"s":""}: ${esc(s.sources.join(", "))}" aria-label="Hype ${s.hype||1} of 5">Hype <b>${"🔥".repeat(s.hype||1)}<span class="off">${"🔥".repeat(5-(s.hype||1))}</span></b></span></div>
+      <h2>${esc(s.title)}</h2>
+      <p>${esc(s.summary)}</p>
+      <div class="src"><span>${esc(s.sources.slice(0,3).join(", "))}</span><button class="cp" id="cp" type="button">Copy source link</button></div>
+    </article></div>
+    <div class="hint">${i===0?"Swipe to continue":""}</div>
+    <div class="navrow"><button class="nav" id="prev" ${i?"":"disabled"}>← Back</button><button class="nav" id="next">${i===deck.length-1?"Finish":"Next →"}</button></div>`;
+  $("#prev").onclick = () => go(-1); $("#next").onclick = () => go(1);
+  swipe($("#card"));
+  // No tap-through to the source on purpose: you copy it and check it yourself in a browser.
+  $("#cp").onclick = async e => {
+    e.stopPropagation();
+    const btn = e.currentTarget;
+    let ok = false;
+    try { await navigator.clipboard.writeText(s.link); ok = true; } catch {}
+    if (!ok) { const t = document.createElement("textarea"); t.value = s.link; document.body.appendChild(t); t.select(); try { ok = document.execCommand("copy"); } catch {} t.remove(); }
+    btn.textContent = ok ? "Copied" : "Copy failed";
+    setTimeout(() => { btn.textContent = "Copy source link"; }, 1500);
+  };
+}
+
+function go(d){ i = Math.max(0, i + d); render(); }
+
+function swipe(el){
+  let x0 = null, dx = 0;
+  el.onpointerdown = e => { if (e.target.closest("a")) return; x0 = e.clientX; dx = 0; el.classList.add("drag"); el.setPointerCapture(e.pointerId); };
+  el.onpointermove = e => { if (x0 === null) return; dx = e.clientX - x0; el.style.transform = `translateX(${dx}px) rotate(${dx/25}deg)`; el.style.opacity = 1 - Math.min(Math.abs(dx)/500, .5); };
+  const end = () => {
+    if (x0 === null) return; x0 = null; el.classList.remove("drag");
+    if (Math.abs(dx) > 90) {
+      const dir = dx < 0 ? 1 : -1;
+      if (dir === -1 && i === 0) { el.style.transform = ""; el.style.opacity = ""; return; }
+      el.style.transform = `translateX(${dx<0?-600:600}px) rotate(${dx<0?-18:18}deg)`; el.style.opacity = 0;
+      setTimeout(() => go(dir), 220);
+    } else { el.style.transform = ""; el.style.opacity = ""; }
+  };
+  el.onpointerup = end; el.onpointercancel = end;
+}
+addEventListener("keydown", e => {
+  if (!deck.length || !$("#card")) return;
+  if (e.key === "ArrowRight") go(1);
+  if (e.key === "ArrowLeft" && i > 0) go(-1);
+});
+
+function done(){
+  const when = new Date(data.generated).toLocaleString([], {weekday:"long", hour:"numeric", minute:"2-digit"});
+  main.innerHTML = `<div class="center"><h2>You're done.</h2><p>That's the news that mattered for your topics.<br>Nothing more until tomorrow.<br><small>Updated ${esc(when)}</small></p></div>
+    <button class="go" id="back">Back to the cards</button>`;
+  $("#back").onclick = () => { i = 0; render(); };
+}
+
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
+load();
+</script>
+</body>
+</html>
