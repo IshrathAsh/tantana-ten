@@ -8,7 +8,7 @@ Optional X/Twitter (paid token) goes into "World" if X_BEARER_TOKEN is set.
 import html, json, os, re, sys, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
 UA = {"User-Agent": "news-digest/1.0"}
@@ -24,6 +24,21 @@ CATEGORIES = {
         "YouTube BBC": YT + "UC16niRr50-MSBwiO3YDb3RA",
         "YouTube Al Jazeera": YT + "UCNye-wNBqNL5ZzHSJj3l8Bg",
         "YouTube DW": YT + "UCknLrEdhRCp1aegoMqRaCZg",
+    },
+    "AI": {
+        "OpenAI": "https://openai.com/news/rss.xml",
+        "Anthropic": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml",  # community-made: Anthropic has no official feed
+        "Google DeepMind": "https://deepmind.google/blog/rss.xml",
+        "Google AI": "https://blog.google/technology/ai/rss/",
+        "Microsoft": "https://www.microsoft.com/en-us/ai/blog/feed/",
+        "Meta": "https://engineering.fb.com/category/ml-applications/feed/",
+        "NVIDIA": "https://blogs.nvidia.com/feed/",
+        "Mistral": "https://mistral.ai/rss.xml",
+        "Hugging Face": "https://huggingface.co/blog/feed.xml",
+        "AWS": "https://aws.amazon.com/blogs/machine-learning/feed/",
+        "MIT Tech Review": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+        "The Verge": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+        "TechCrunch": "https://techcrunch.com/category/artificial-intelligence/feed/",
     },
     "Tech": {
         "BBC": "https://feeds.bbci.co.uk/news/technology/rss.xml",
@@ -60,6 +75,7 @@ CATEGORIES = {
         "NPR": "https://feeds.npr.org/1008/rss.xml",
     },
 }
+LABS = {"OpenAI", "Anthropic", "Google DeepMind", "Google AI", "Microsoft", "Meta", "Mistral", "NVIDIA"}  # AI labs' own posts get a boost
 X_ACCOUNTS = ["BBCBreaking", "Reuters", "AP", "AJEnglish"]  # needs X_BEARER_TOKEN
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site", "data.json")
 # -----------------------------------------------------------------------------
@@ -104,16 +120,18 @@ def parse_feed(source, xml_bytes):
         if title:
             out.append(dict(source=source, title=title, link=link, blurb=desc,
                             date=parse_date(date.text) if date is not None else datetime.now(timezone.utc)))
-    return out[:25]
+    return sorted(out, key=lambda i: i["date"], reverse=True)[:25]   # newest first, whatever order the feed uses
 
 
 def fetch_one(args):
     name, url = args
-    try:
-        return parse_feed(name, get(url))
-    except Exception as ex:
-        print(f"[skip] {name}: {ex}", file=sys.stderr)
-        return []
+    for attempt in (1, 2):
+        try:
+            return parse_feed(name, get(url))
+        except Exception as ex:
+            if attempt == 2:
+                print(f"[skip] {name}: {ex}", file=sys.stderr)
+    return []
 
 
 def fetch_x():
@@ -143,7 +161,7 @@ def tokens(t):
     return {w for w in re.findall(r"[a-z0-9]+", t.lower()) if w not in STOP and len(w) > 2}
 
 
-def cluster(items):
+def cluster(items, boost=()):
     """Group items about the same story; score = #distinct sources + freshness."""
     groups = []
     for it in items:
@@ -160,9 +178,11 @@ def cluster(items):
         age_h = max(0, (now - max(i["date"] for i in g["items"])).total_seconds() / 3600)
         g["sources"] = sorted(srcs)
         g["age_h"] = round(age_h, 1)
-        g["score"] = len(srcs) * 10 + max(0, 24 - age_h) / 4
+        g["score"] = len(srcs) * 10 + max(0, 96 - age_h) / 8
         # prefer an article over a video/tweet as the lead
         g["lead"] = max(g["items"], key=lambda i: (not i["source"].startswith(("YouTube", "X")), len(i["blurb"])))
+        if g["lead"]["source"] in boost:
+            g["score"] += 8
         if len(tidy(g["lead"]["title"], g["lead"]["blurb"])) >= 80:
             g["score"] += 3          # prefer stories that come with a real summary
     # drop videos, explainers and anything whose only lead is a video
@@ -184,6 +204,20 @@ def tidy(title, blurb, limit=240):
     if end > 120:
         return cut[:end + 1]
     return cut[:cut.rfind(" ")].rstrip(",;:") + "\u2026"
+
+
+def pick(groups, n=10, cap=3):
+    """Top n stories, but no single source may supply more than `cap` of them."""
+    out, used = [], {}
+    for g in groups:
+        src = g["lead"]["source"]
+        if len(g["sources"]) == 1 and used.get(src, 0) >= cap:
+            continue
+        used[src] = used.get(src, 0) + 1
+        out.append(g)
+        if len(out) == n:
+            break
+    return out
 
 
 def summarize(top):
@@ -215,13 +249,14 @@ def main():
     with ThreadPoolExecutor(10) as ex:
         results = list(ex.map(lambda j: fetch_one((j[1], j[2])), jobs))
     by_cat = {c: [] for c in CATEGORIES}
+    cutoff = datetime.now(timezone.utc) - timedelta(days=7)
     for (c, _, _), items in zip(jobs, results):
-        by_cat[c] += items
+        by_cat[c] += [i for i in items if i["date"] >= cutoff]
     by_cat["World"] += fetch_x()
 
     out = {"generated": datetime.now(timezone.utc).isoformat(), "categories": {}}
     for c, items in by_cat.items():
-        top = cluster(items)[:10]
+        top = pick(cluster(items, LABS if c == "AI" else ()), cap=2 if c == "AI" else 3)
         for g, s in zip(top, summarize(top)):
             g["summary"] = s
         out["categories"][c] = [dict(title=g["lead"]["title"], summary=g["summary"],

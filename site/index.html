@@ -3,9 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#e6dcc4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14110d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#e6dcc4">
+<meta name="color-scheme" content="light">
 <link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tantana Ten">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/old-standard-tt-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -17,7 +21,7 @@
    Type    one family, Old Standard TT (SIL OFL): Regular, Italic, Bold.  The logo is an image.
    Scale   13 small · 18 text · 28 headline · 36 page title      (nothing else)
    Space   8 · 16 · 24 · 32
-   Colour  paper · sheet · ink · mute · accent                    (+ night edition)
+   Colour  paper · sheet · ink · mute · accent                    (light only)
    Lines   one rule, under the masthead. Cards, nav and lists use space instead.
    ===================================================================== */
 @font-face{font-family:"Old Standard TT";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/old-standard-tt-latin-400-normal.woff2) format("woff2")}
@@ -33,14 +37,8 @@
   --stain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='s'><feTurbulence type='fractalNoise' baseFrequency='.006 .009' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .40  0 0 0 0 .18  0 0 0 .5 -.08'/></filter><rect width='100%' height='100%' filter='url(%23s)'/></svg>");
   --edge:rgba(96,62,20,.20);
   --lift:0 1px 2px rgba(40,26,8,.14),0 18px 30px -18px rgba(40,26,8,.55);
+  color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root{
-  --paper:#14110d; --sheet:#201b15; --ink:#efe6cf; --mute:#a0937a; --accent:#e3a460;
-  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .90  0 0 0 0 .80  0 0 0 0 .60  0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
-  --stain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='s'><feTurbulence type='fractalNoise' baseFrequency='.006 .009' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .12  0 0 0 .45 -.1'/></filter><rect width='100%' height='100%' filter='url(%23s)'/></svg>");
-  --edge:rgba(0,0,0,.45);
-  --lift:0 1px 2px rgba(0,0,0,.5),0 20px 34px -18px rgba(0,0,0,.85);
-}}
 
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
@@ -62,7 +60,15 @@ small,.s{font-size:var(--fs-s)}
 .mast .logo{width:min(76%,300px);margin:0 auto var(--s2)}
 .dateline{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:var(--s1);border-bottom:3px double var(--ink);
   font-size:var(--fs-s);font-style:italic;color:var(--mute)}
-#change{font-style:normal;font-weight:700;color:var(--accent);padding:var(--s1) 0 var(--s1) var(--s2);margin:calc(var(--s1) * -1) 0}
+#change,#install{font-style:normal;font-weight:700;color:var(--accent);padding:var(--s1) 0 var(--s1) var(--s2);margin:calc(var(--s1) * -1) 0}
+
+.acts{display:flex;align-items:baseline;gap:var(--s1)}
+#howto{position:fixed;inset:0;z-index:40;display:grid;place-items:end center;padding:var(--s3);background:rgba(27,23,19,.45)}
+#howto[hidden]{display:none}
+#howto .sheet{width:100%;max-width:420px;padding:var(--s3);text-align:center;background-color:var(--sheet);background-image:var(--grain);border-radius:3px;box-shadow:var(--lift)}
+#howto h2{font-size:var(--fs-l);line-height:1.15;margin-bottom:var(--s1)}
+#howto p{margin-bottom:var(--s2)}
+#howto .note{font-size:var(--fs-s);font-style:italic;color:var(--mute)}
 
 /* ---------- Reading deck ---------- */
 main{flex:1;min-height:0;display:flex;flex-direction:column;padding:var(--s3) 0 var(--s1)}
@@ -78,7 +84,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;padding:var(--s3) 0 
 .card[data-pos="1"]{transform:translateY(12px) scale(.95);opacity:1;z-index:2}
 .card[data-pos="2"]{transform:translateY(24px) scale(.90);opacity:1;z-index:1}
 .card[data-pos="far"],.card:not([data-pos]){transform:translateY(40px) scale(.86);opacity:0;z-index:0}
-.card[data-pos="-1"]{transform:translateX(-135%) rotate(-10deg);opacity:0;z-index:4;pointer-events:none}
+.card[data-pos="-1"]{transform:translateX(135%) rotate(10deg);opacity:0;z-index:4;pointer-events:none}
 
 .meta{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);font-size:var(--fs-s)}
 .sec{font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
@@ -157,9 +163,15 @@ try { if (sessionStorage.getItem("seen") || matchMedia("(prefers-reduced-motion:
 </script>
 <header class="mast">
   <h1 class="logo" role="img" aria-label="Tantana Ten"></h1>
-  <div class="dateline"><span id="edition"></span><button id="change" hidden>Sections</button></div>
+  <div class="dateline"><span id="edition"></span><span class="acts"><button id="install" hidden>Install app</button><button id="change" hidden>Sections</button></span></div>
 </header>
 <main id="main"></main>
+<div id="howto" role="dialog" aria-modal="true" aria-labelledby="howto-title" hidden>
+  <div class="sheet"><h2 id="howto-title">Keep it on your home screen</h2>
+    <p id="howto-steps"></p>
+    <p class="note">If you opened this link inside another app (WhatsApp, Instagram, a mail app), open it in Chrome or Safari first.</p>
+    <button class="btn" id="howto-ok" type="button">Got it</button></div>
+</div>
 <script>
 const $ = s => document.querySelector(s);
 const main = $("#main"), changeBtn = $("#change"), splash = $("#splash");
@@ -306,7 +318,7 @@ function go(d){
 
 /* ---------- Swipe ----------
    The deck takes every touch (touch-action:none), so a swipe works at any angle and
-   never gets cancelled by the browser's own scrolling. Left = next, right = back.
+   never gets cancelled by the browser's own scrolling. Right = next, left = back.
    While you drag, the card under it grows toward the front, so you see the next story arrive. */
 function drag(el){
   let id = null, x0 = 0, y0 = 0, t0 = 0, dx = 0, on = false;
@@ -314,18 +326,18 @@ function drag(el){
 
   function paint(dx, dy){
     const w = width(), last = i >= cards.length - 1;
-    const x = ((dx < 0 && last) || (dx > 0 && i === 0)) ? dx * .22 : dx;      // rubber band at the ends
+    const x = ((dx > 0 && last) || (dx < 0 && i === 0)) ? dx * .22 : dx;      // rubber band at the ends
     const cur = cards[i], nxt = cards[i+1], nx2 = cards[i+2], prv = cards[i-1];
-    if (x > 0 && prv) {                                                       // going back: previous card slides in over this one
-      const q = Math.min(1, x / (w * .9));
-      prv.style.transform = `translateX(${-(1 - q) * 1.35 * w}px) rotate(${-10 * (1 - q)}deg)`;
+    if (x < 0 && prv) {                                                       // swipe left = back: the previous card slides in from the right
+      const q = Math.min(1, -x / (w * .9));
+      prv.style.transform = `translateX(${(1 - q) * 1.35 * w}px) rotate(${10 * (1 - q)}deg)`;
       prv.style.opacity = .35 + .65 * q;
       cur.style.transform = ""; cur.style.opacity = "";
-    } else {                                                                  // going forward: this card follows the finger
+    } else {                                                                  // swipe right = next: this card follows the finger
       const p = Math.min(1, Math.abs(x) / (w * .7));
       cur.style.transform = `translate(${x}px,${Math.abs(x) * .05 + dy * .12}px) rotate(${x / 24}deg)`;
-      if (x < 0 && nxt) nxt.style.transform = `translateY(${12 * (1 - p)}px) scale(${.95 + .05 * p})`;
-      if (x < 0 && nx2) nx2.style.transform = `translateY(${24 - 12 * p}px) scale(${.90 + .05 * p})`;
+      if (x > 0 && nxt) nxt.style.transform = `translateY(${12 * (1 - p)}px) scale(${.95 + .05 * p})`;
+      if (x > 0 && nx2) nx2.style.transform = `translateY(${24 - 12 * p}px) scale(${.90 + .05 * p})`;
     }
   }
   function release(commitDir){
@@ -351,7 +363,7 @@ function drag(el){
     on = false;
     const speed = Math.abs(dx) / Math.max(1, performance.now() - t0);
     const commit = e.type !== "pointercancel" && (Math.abs(dx) > width() * .22 || (speed > .45 && Math.abs(dx) > 24));
-    release(commit ? (dx < 0 ? 1 : -1) : 0);
+    release(commit ? (dx > 0 ? 1 : -1) : 0);
   };
   el.onpointerup = up; el.onpointercancel = up;
 }
@@ -360,6 +372,26 @@ addEventListener("keydown", e => {
   if (e.key === "ArrowRight") go(1);
   if (e.key === "ArrowLeft") go(-1);
 });
+
+/* ---------- Install to home screen ----------
+   Android/desktop Chrome can show the real install prompt; iPhone has none, so we explain the Share menu. */
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const installBtn = $("#install"), howto = $("#howto");
+let deferredInstall = null;
+if (standalone) installBtn.remove(); else installBtn.hidden = false;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; });
+addEventListener("appinstalled", () => { installBtn.remove(); howto.hidden = true; });
+installBtn.onclick = async () => {
+  if (deferredInstall) { deferredInstall.prompt(); try { await deferredInstall.userChoice; } catch {} deferredInstall = null; return; }
+  $("#howto-steps").textContent = isIOS
+    ? "In Safari, tap the Share button, then choose \u2018Add to Home Screen\u2019."
+    : "Open your browser menu (the three dots) and choose \u2018Install app\u2019 or \u2018Add to Home screen\u2019.";
+  howto.hidden = false; $("#howto-ok").focus();
+};
+$("#howto-ok").onclick = () => { howto.hidden = true; };
+howto.onclick = e => { if (e.target === howto) howto.hidden = true; };
+addEventListener("keydown", e => { if (e.key === "Escape") howto.hidden = true; });
 
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
 load();
