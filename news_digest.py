@@ -135,6 +135,7 @@ def fetch_x():
 
 # Instagram: its API only exposes accounts you own, so it is not included.
 
+JUNK = re.compile(r"\b(videos?|podcasts?|watch|live|quiz|photos?|newsletter|explained|what is|who is|who are|why is)\b", re.I)
 STOP = set("the a an of to in on for and or at by with from as is are was be after over new says say".split())
 
 
@@ -162,6 +163,10 @@ def cluster(items):
         g["score"] = len(srcs) * 10 + max(0, 24 - age_h) / 4
         # prefer an article over a video/tweet as the lead
         g["lead"] = max(g["items"], key=lambda i: (not i["source"].startswith(("YouTube", "X")), len(i["blurb"])))
+        if len(tidy(g["lead"]["title"], g["lead"]["blurb"])) >= 80:
+            g["score"] += 3          # prefer stories that come with a real summary
+    # drop videos, explainers and anything whose only lead is a video
+    groups = [g for g in groups if not g["lead"]["source"].startswith("YouTube") and not JUNK.search(g["lead"]["title"])]
     return sorted(groups, key=lambda g: -g["score"])
 
 
