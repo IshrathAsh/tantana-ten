@@ -21,7 +21,6 @@ CATEGORIES = {
         "Al Jazeera": "https://www.aljazeera.com/xml/rss/all.xml",
         "NPR": "https://feeds.npr.org/1004/rss.xml",
         "Guardian": "https://www.theguardian.com/world/rss",
-        "Google News": "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en",
         "YouTube BBC": YT + "UC16niRr50-MSBwiO3YDb3RA",
         "YouTube Al Jazeera": YT + "UCNye-wNBqNL5ZzHSJj3l8Bg",
         "YouTube DW": YT + "UCknLrEdhRCp1aegoMqRaCZg",
@@ -166,8 +165,24 @@ def cluster(items):
     return sorted(groups, key=lambda g: -g["score"])
 
 
+def tidy(title, blurb, limit=240):
+    """Feed blurb -> short readable summary ('' if the feed only repeats the headline)."""
+    b = blurb.strip()
+    if b.lower().startswith(title.lower()[:40]):
+        b = b[len(title):].lstrip(" -\u2013\u2014:.")
+    if len(b) < 40:
+        return ""
+    if len(b) <= limit:
+        return b
+    cut = b[:limit]
+    end = max(cut.rfind(". "), cut.rfind("? "), cut.rfind("! "))
+    if end > 120:
+        return cut[:end + 1]
+    return cut[:cut.rfind(" ")].rstrip(",;:") + "\u2026"
+
+
 def summarize(top):
-    fallback = [(g["lead"]["blurb"][:300] or g["lead"]["title"]) for g in top]
+    fallback = [tidy(g["lead"]["title"], g["lead"]["blurb"]) for g in top]
     key = os.environ.get("ANTHROPIC_API_KEY")
     if not key or not top:
         return fallback

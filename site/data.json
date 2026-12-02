@@ -1,20 +1,7 @@
 {
- "generated": "2026-12-02T07:36:46.820596+00:00",
+ "generated": "2026-12-02T09:50:15.311649+00:00",
  "categories": {
   "World": [
-   {
-    "title": "US billionaire investor Warren Buffett dies aged 96 - BBC",
-    "summary": "US billionaire investor Warren Buffett dies aged 96 BBC Warren Buffett, the billionaire sage of investing, dies at age 96 CNBC Warren Buffett, Billionaire Investor of Berkshire Hathaway, Dies at 96 The New York Times ‘Going quiet’: Read one of Warren Buffett’s final letters to shareholders CNN World",
-    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5DeFFKaFROckVUd2tuYmZnd1lzb3N4VWtWZnRuSEpCWXJfb05OQ2NiUGdWUy1wcm9wcl9sWEdMQm10dHhXNVd0SHA2QVh4Tlg4bEhoa2hn?oc=5",
-    "sources": [
-     "Al Jazeera",
-     "Google News",
-     "YouTube Al Jazeera",
-     "YouTube BBC"
-    ],
-    "hype": 4,
-    "age_h": 0.2
-   },
    {
     "title": "Trump given ‘magnificent’ rug with his face on it",
     "summary": "Azerbaijani president Ilham Aliyev gifted US president Donald Trump the rug featuring his face, which Trump called a \"magnificent masterpiece\".",
@@ -25,31 +12,51 @@
      "YouTube Al Jazeera"
     ],
     "hype": 3,
-    "age_h": 4.5
+    "age_h": 6.7
    },
    {
-    "title": "Ford to end car production in Germany after nearly a century",
-    "summary": "US carmaker to shut Cologne plant with loss of 2,300 jobs amid Chinese competition and slowing EV transition Ford is to end a 100-year history of producing cars in Germany with the closure of its Cologne plan that used to produce the Ford Fiesta. The US carmaker had cut back production last year, ci",
-    "link": "https://www.theguardian.com/business/2026/dec/01/ford-end-german-car-production-cologne-plant-jobs",
+    "title": "The U.N. says it believes Israel may have committed crimes against humanity in Lebanon",
+    "summary": "The U.N. human rights office says it has turned up \"reasonable grounds to believe\" that Israel committed war crimes and crimes against humanity in its conduct of the war in Lebanon since March.",
+    "link": "https://www.npr.org/2026/12/01/g-s1-156302/un-report-israel-lebanon",
     "sources": [
      "BBC",
-     "Guardian",
-     "YouTube DW"
-    ],
-    "hype": 3,
-    "age_h": 13.2
-   },
-   {
-    "title": "UN says it believes Israel may have committed crimes against humanity in Lebanon - AP News",
-    "summary": "UN says it believes Israel may have committed crimes against humanity in Lebanon AP News Lebanon: UN Human Rights report charges war crimes and crimes against humanity in Israel’s conflict with Hezbollah ohchr Iran War Updates: U.N. accuses Israel of war crimes in Lebanon as Houthis kill dozens of Y",
-    "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNcm1mZUEySS1UY1hfRUVBSWg2Q0dFdHprZWFqMERxVlZWMVV4N3YzUC1FSGpFZEg4YjBRUGJqR3U2S0MxVmVmM0hvMFRNTW1fOXQtcUdhTHhWMHJhNG1yLVZMVW9KVHRpTXdrLTJtalgyWFU1V0N6Q3FYSmVub3cwSWY1eVR4X1BPTDd5VE9BWnYxOTVtaDZFeDkxdmFpZw?oc=5",
-    "sources": [
-     "BBC",
-     "Google News",
      "NPR"
     ],
-    "hype": 3,
-    "age_h": 13.8
+    "hype": 2,
+    "age_h": 0.1
+   },
+   {
+    "title": "Obama and Clinton lead tributes after billionaire investor Warren Buffett dies aged 96",
+    "summary": "Buffett was the world's seventh-richest man, according to Forbes – and was well known for promising to give most of it away.",
+    "link": "https://www.bbc.co.uk/news/articles/cm1dvznyq7eko?at_medium=RSS&at_campaign=rss",
+    "sources": [
+     "BBC",
+     "YouTube BBC"
+    ],
+    "hype": 2,
+    "age_h": 0.2
+   },
+   {
+    "title": "Deadly floods across southern California and northern Mexico",
+    "summary": "Floods and landslides were triggered in Tijuana, Mexico and parts of southern California.",
+    "link": "https://www.aljazeera.com/video/newsfeed/2026/12/2/deadly-floods-across-southern-california-and-northern-mexico?traffic_source=rss",
+    "sources": [
+     "Al Jazeera",
+     "YouTube Al Jazeera"
+    ],
+    "hype": 2,
+    "age_h": 1.0
+   },
+   {
+    "title": "Jerusalem bishop fears ‘religious war’ after church attacks",
+    "summary": "A bishop in Jerusalem is warning that Israeli settlers are threatening ‘religious war’ against Christians.",
+    "link": "https://www.aljazeera.com/video/newsfeed/2026/12/2/jerusalem-bishop-fears-religious-war-after-church-attacks?traffic_source=rss",
+    "sources": [
+     "Al Jazeera",
+     "YouTube Al Jazeera"
+    ],
+    "hype": 2,
+    "age_h": 1.3
    },
    {
     "title": "Watch: How Warren Buffett became a billionaire through investing",
@@ -60,7 +67,7 @@
      "YouTube BBC"
     ],
     "hype": 2,
-    "age_h": 0.4
+    "age_h": 2.6
    },
    {
     "title": "Xi gives North Korea's Kim lavish welcome in Beijing, pledges closer ties",
@@ -71,18 +78,18 @@
      "NPR"
     ],
     "hype": 2,
-    "age_h": 2.5
+    "age_h": 4.8
    },
    {
     "title": "Papua New Guinea rejects Bougainville’s bid for independence in ‘defining moment’ for Pacific nation",
-    "summary": "Motion to ratify a 2019 referendum defeated by 81 votes to 25, after a decades-long pursuit by Bougainville to secede Papua New Guinea’s parliament has knocked back Bougainville’s bid for independence, refusing to ratify a referendum in which residents of the outlying islands overwhelmingly voted to",
+    "summary": "Motion to ratify a 2019 referendum defeated by 81 votes to 25, after a decades-long pursuit by Bougainville to secede Papua New Guinea’s parliament has knocked back Bougainville’s bid for independence, refusing to ratify a referendum in…",
     "link": "https://www.theguardian.com/world/2026/dec/02/png-rejects-bougainville-independence-bid-referendum-vote",
     "sources": [
      "Al Jazeera",
      "Guardian"
     ],
     "hype": 2,
-    "age_h": 2.8
+    "age_h": 5.0
    },
    {
     "title": "US lawmakers react to Jensen Huang closed-door testimony",
@@ -93,7 +100,7 @@
      "YouTube Al Jazeera"
     ],
     "hype": 2,
-    "age_h": 3.0
+    "age_h": 5.2
    },
    {
     "title": "France strike puts wages and students’ futures in the spotlight",
@@ -104,21 +111,21 @@
      "YouTube Al Jazeera"
     ],
     "hype": 2,
-    "age_h": 3.1
-   },
-   {
-    "title": "Paraguay arrests former first lady in Ueno bank collapse inquiry",
-    "summary": "Former Paraguayan first lady Leticia Ocampos has been arrested on suspicion of money laundering and illicit enrichment.",
-    "link": "https://www.aljazeera.com/video/newsfeed/2026/12/2/paraguay-arrests-former-first-lady-in-ueno-bank-collapse-inquiry?traffic_source=rss",
-    "sources": [
-     "Al Jazeera",
-     "YouTube Al Jazeera"
-    ],
-    "hype": 2,
-    "age_h": 3.1
+    "age_h": 5.4
    }
   ],
   "Tech": [
+   {
+    "title": "Canada warns some public websites may go offline after detecting AI enabled cyber attack",
+    "summary": "Intrusion into the country’s digital networks was found over the past several weeks and comes amid a surge in AI-driven hacking disclosures The Canadian government has said it has detected unauthorised activity in its digital networks…",
+    "link": "https://www.theguardian.com/world/2026/dec/01/canada-public-websites-warning-after-detecting-ai-cyber-attack",
+    "sources": [
+     "BBC",
+     "Guardian"
+    ],
+    "hype": 2,
+    "age_h": 14.2
+   },
    {
     "title": "Anthropic has found a theoretical way to crack advanced encryption",
     "summary": "Experts say the attack poses no immediate risk to the public. But it reveals a potential vulnerability that some worry could eventually be exploited.",
@@ -128,7 +135,7 @@
      "NPR"
     ],
     "hype": 2,
-    "age_h": 22.9
+    "age_h": 25.2
    },
    {
     "title": "Three questions facing Nvidia's Jensen Huang as he appears before Congress",
@@ -139,7 +146,27 @@
      "BBC"
     ],
     "hype": 2,
-    "age_h": 37.1
+    "age_h": 39.4
+   },
+   {
+    "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+    "summary": "Article URL: https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/ Comments URL: https://news.ycombinator.com/item?id=50717614 Points: 243 # Comments: 71",
+    "link": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+    "sources": [
+     "Hacker News"
+    ],
+    "hype": 1,
+    "age_h": 1.1
+   },
+   {
+    "title": "Minimal dark mode styles for Hacker News",
+    "summary": "Article URL: https://antonz.org/hn-dark-mode/ Comments URL: https://news.ycombinator.com/item?id=50726147 Points: 29 # Comments: 12",
+    "link": "https://antonz.org/hn-dark-mode/",
+    "sources": [
+     "Hacker News"
+    ],
+    "hype": 1,
+    "age_h": 2.6
    },
    {
     "title": "Institute unsure AI-assisted mathematician can claim $1m prize",
@@ -149,27 +176,37 @@
      "BBC"
     ],
     "hype": 1,
-    "age_h": 0.4
+    "age_h": 2.6
    },
    {
-    "title": "AI-enabled hack appears to spook Andy Burnham into pushing for safeguards",
-    "summary": "Cyber-attack on government department compels PM to try to position UK as a global dealmaker on AI controls Andy Burnham looked spooked on Monday as he told MPs the moment had come to “draw a line in the sand” over AI risks. The AI-enabled hack that brought down the Department for Work and Pensions’",
+    "title": "‘A line in the sand’: how Andy Burnham woke up to AI risks",
+    "summary": "Cyber-attack on government department compels PM to try to position UK as a global dealmaker on AI controls Andy Burnham looked spooked on Monday as he told MPs the moment had come to “draw a line in the sand” over AI risks.",
     "link": "https://www.theguardian.com/technology/2026/dec/02/ai-hack-spook-andy-burnham-safeguards",
     "sources": [
      "Guardian"
     ],
     "hype": 1,
-    "age_h": 0.6
+    "age_h": 2.8
+   },
+   {
+    "title": "EVs outsell petrol cars in EU over a full year for the first time",
+    "summary": "Analysts hail milestone in shift to cleaner vehicles as EV sales reach record market shares in 49 countries Electric cars have outsold petrol cars in the EU for a full year for the first time, in what analysts have called a milestone in…",
+    "link": "https://www.theguardian.com/environment/2026/dec/02/evs-outsell-petrol-cars-eu-full-year-first-time",
+    "sources": [
+     "Guardian"
+    ],
+    "hype": 1,
+    "age_h": 2.8
    },
    {
     "title": "NHS patients in England to be offered AI test that can predict heart attacks a decade in advance",
-    "summary": "World-first technology that detects hidden signs of inflammation in coronary arteries could help prevent thousands of deaths Thousands of patients in England are to be offered a world-first AI test that can predict the risk of heart attacks a decade in advance. Guidance published on Wednesday by the",
+    "summary": "World-first technology that detects hidden signs of inflammation in coronary arteries could help prevent thousands of deaths Thousands of patients in England are to be offered a world-first AI test that can predict the risk of heart…",
     "link": "https://www.theguardian.com/society/2026/dec/02/nhs-patients-england-ai-test-predict-heart-attack-risk",
     "sources": [
      "Guardian"
     ],
     "hype": 1,
-    "age_h": 1.6
+    "age_h": 3.8
    },
    {
     "title": "Republicans say Jensen Huang was evasive in hearing and had 'wilful blindness' in Chinese spy scandal",
@@ -179,50 +216,21 @@
      "BBC"
     ],
     "hype": 1,
-    "age_h": 2.9
-   },
-   {
-    "title": "Jensen Huang tells US Congress he doesn't believe he gave sensitive information to alleged China spy",
-    "summary": "The Nvidia CEO is facing questions from members of two congressional committees on Capitol Hill.",
-    "link": "https://www.bbc.co.uk/news/articles/cj5y12ge4rd3o?at_medium=RSS&at_campaign=rss",
-    "sources": [
-     "BBC"
-    ],
-    "hype": 1,
-    "age_h": 2.9
-   },
-   {
-    "title": "Top Republican accuses Jensen Huang of ‘wilful blindness’ after Nvidia CEO appears before House members",
-    "summary": "Revelations of romantic affair with Alice Huang raise concerns that China may have intercepted Nvidia chips A top Republican lawmaker accused Nvidia chief Jensen Huang of “wilful blindness” to national security concerns, after the CEO of Nvidia appeared before two congressional committees in closed-",
-    "link": "https://www.theguardian.com/technology/2026/dec/01/jensen-huang-house-questioning-over-chinese-spy-affair",
-    "sources": [
-     "Guardian"
-    ],
-    "hype": 1,
-    "age_h": 3.4
-   },
-   {
-    "title": "Cognitive Surrender – Addyosmani.com",
-    "summary": "Article URL: https://addyosmani.com/blog/cognitive-surrender/ Comments URL: https://news.ycombinator.com/item?id=50724820 Points: 70 # Comments: 41",
-    "link": "https://addyosmani.com/blog/cognitive-surrender/",
-    "sources": [
-     "Hacker News"
-    ],
-    "hype": 1,
-    "age_h": 3.6
-   },
-   {
-    "title": "TinyGo 0.45.0 Released",
-    "summary": "Article URL: https://github.com/tinygo-org/tinygo/releases/tag/v0.45.0 Comments URL: https://news.ycombinator.com/item?id=50724771 Points: 91 # Comments: 10",
-    "link": "https://github.com/tinygo-org/tinygo/releases/tag/v0.45.0",
-    "sources": [
-     "Hacker News"
-    ],
-    "hype": 1,
-    "age_h": 3.8
+    "age_h": 5.1
    }
   ],
   "Business": [
+   {
+    "title": "Tributes pour in for famed investor Warren Buffett, who dies aged 96 – business live",
+    "summary": "Politicians, business titans and philanthropists express deep respect for ‘sage of Omaha’ Even though he became one of the richest men in the world, Warren Buffett continued to live in the same house in Omaha he bought in 1958, for…",
+    "link": "https://www.theguardian.com/business/live/2026/dec/02/tributes-warren-buffett-death-oil-prices-climb-berkeley-housebuilders-live-updates",
+    "sources": [
+     "Guardian",
+     "NPR"
+    ],
+    "hype": 2,
+    "age_h": 0.3
+   },
    {
     "title": "Lawmakers describe 'willful blindness' by Nvidia's Huang about national security",
     "summary": "Republicans and Democrats said Jensen Huang's closed-door testimony raises concerns about the CEO's behavior and the Trump administration's handling of AI chip trade with China.",
@@ -232,120 +240,129 @@
      "NPR"
     ],
     "hype": 2,
-    "age_h": 4.1
+    "age_h": 6.3
    },
    {
-    "title": "Warren Buffett, famed investor and philanthropist, dies aged 96",
-    "summary": "‘Oracle of Omaha’, who led Berkshire Hathaway investment firm for over 50 years, died ‘peacefully’, son Howard says Warren Buffett, the famed investor and philanthropist, died Tuesday aged 96, Berkshire Hathaway announced in a statement. He died “peacefully”, the statement said. Continue reading...",
-    "link": "https://www.theguardian.com/business/2026/dec/01/warren-buffett-dies",
+    "title": "10-year Treasury yield holds above 5% as traders look ahead to jobs data",
+    "summary": "Treasury yields rose on Wednesday, with the 10-year holding above 5% after rising sharply on Tuesday in response to better-than-expected manufacturing PMI data.",
+    "link": "https://www.cnbc.com/2026/12/02/treasury-yields-bonds-fed.html",
     "sources": [
-     "Guardian",
-     "NPR"
+     "CNBC"
     ],
-    "hype": 2,
-    "age_h": 7.5
+    "hype": 1,
+    "age_h": 0.3
+   },
+   {
+    "title": "North Korea vows to make China ties top foreign policy priority in historic meeting",
+    "summary": "North Korean and Chinese leaders called for stronger collaboration and closer ties as Beijing seeks to pull the reclusive world power closer to its orbit.",
+    "link": "https://www.cnbc.com/2026/12/02/china-north-korea-kim-jong-un-xi-jinping.html",
+    "sources": [
+     "CNBC"
+    ],
+    "hype": 1,
+    "age_h": 0.5
+   },
+   {
+    "title": "Chinese copycats? Cars that look like European brands, from Range Rover to BMW",
+    "summary": "As BYD is banned from selling a ‘Defender clone’ in the EU, we look at vehicles that seemed to take inspiration from western models The Chinese carmaker BYD boasts that its new seven-seater model, the Ti 7, is “unapologetically boxy” with…",
+    "link": "https://www.theguardian.com/business/2026/dec/02/chinese-cars-european-brands-range-rover-bmw",
+    "sources": [
+     "Guardian"
+    ],
+    "hype": 1,
+    "age_h": 0.8
+   },
+   {
+    "title": "Australia's growth slows to more than 1-year low at 1.9% in third quarter, missing estimates",
+    "summary": "The weaker-than-expected growth complicates the case for the central bank to press ahead with its policy tightening in the bid to curb inflation.",
+    "link": "https://www.cnbc.com/2026/12/02/australia-gdp-q3-growth-economy-.html",
+    "sources": [
+     "CNBC"
+    ],
+    "hype": 1,
+    "age_h": 1.4
    },
    {
     "title": "Strictly and Star Wars studio Elstree ‘could shut if homes plan goes ahead’",
-    "summary": "Exclusive: Developer’s plan for 14-storey block of flats poses ‘direct risk’ to production, says 100-year-old studio The production studio behind Star Wars, EastEnders and Strictly Come Dancing has said it faces closure if plans to build a 14-storey block of flats overlooking the site are approved. ",
+    "summary": "Exclusive: Developer’s plan for 14-storey block of flats poses ‘direct risk’ to production, says 100-year-old studio The production studio behind Star Wars, EastEnders and Strictly Come Dancing has said it faces closure if plans to build a…",
     "link": "https://www.theguardian.com/media/2026/dec/02/strictly-star-wars-studio-elstree-shut-homes-plan-flats",
     "sources": [
      "Guardian"
     ],
     "hype": 1,
-    "age_h": 0.6
+    "age_h": 2.8
    },
    {
-    "title": "AI-enabled hack appears to spook Andy Burnham into pushing for safeguards",
-    "summary": "Cyber-attack on government department compels PM to try to position UK as a global dealmaker on AI controls Andy Burnham looked spooked on Monday as he told MPs the moment had come to “draw a line in the sand” over AI risks. The AI-enabled hack that brought down the Department for Work and Pensions’",
+    "title": "‘A line in the sand’: how Andy Burnham woke up to AI risks",
+    "summary": "Cyber-attack on government department compels PM to try to position UK as a global dealmaker on AI controls Andy Burnham looked spooked on Monday as he told MPs the moment had come to “draw a line in the sand” over AI risks.",
     "link": "https://www.theguardian.com/technology/2026/dec/02/ai-hack-spook-andy-burnham-safeguards",
     "sources": [
      "Guardian"
     ],
     "hype": 1,
-    "age_h": 0.6
+    "age_h": 2.8
    },
    {
     "title": "From fridges to cyber-attacks, Russia is escalating its hybrid war on Europe. Isn’t it time we really hit back? | Simon Tisdall",
-    "summary": "Sabotage and disinformation attributed to the Kremlin is sharply increasing. The best defence for democratic Europe is attack No one can say they weren’t warned. Britain’s spy chiefs, security agencies and military leaders have grown alarmingly vocal in the course of the past year over what all agre",
+    "summary": "Sabotage and disinformation attributed to the Kremlin is sharply increasing. The best defence for democratic Europe is attack No one can say they weren’t warned.",
     "link": "https://www.theguardian.com/commentisfree/2026/dec/02/russia-escalating-hybrid-warfare-europe-hit-back",
     "sources": [
      "Guardian"
     ],
     "hype": 1,
-    "age_h": 0.6
+    "age_h": 2.8
    },
    {
     "title": "EVs outsell petrol cars in EU over a full year for the first time",
-    "summary": "Analysts hail milestone in shift to cleaner vehicles as EV sales reach record market shares in 49 countries Electric cars have outsold petrol cars in the EU for a full year for the first time, in what analysts have called a milestone in the global shift to cleaner vehicles. Battery electric vehicles",
+    "summary": "Analysts hail milestone in shift to cleaner vehicles as EV sales reach record market shares in 49 countries Electric cars have outsold petrol cars in the EU for a full year for the first time, in what analysts have called a milestone in…",
     "link": "https://www.theguardian.com/environment/2026/dec/02/evs-outsell-petrol-cars-eu-full-year-first-time",
     "sources": [
      "Guardian"
     ],
     "hype": 1,
-    "age_h": 0.6
-   },
-   {
-    "title": "Senate Democrats move to curb Iran war funds as oil slips past U.S. blockade",
-    "summary": "Senate Democrats moved to restrict funding for U.S. military operations against Iran as cargoes continued to slip through the naval blockade.",
-    "link": "https://www.cnbc.com/2026/12/02/iran-trump-hormuz-oil-.html",
-    "sources": [
-     "CNBC"
-    ],
-    "hype": 1,
-    "age_h": 0.9
-   },
-   {
-    "title": "Millions in Africa are still dying from HIV. Why? Because there is not enough profit in treating it | Owen Jones",
-    "summary": "In the rich world, the virus stopped being a death sentence 30 years ago. But the pharma giants still influence decisions about who benefits from medical progress – and who doesn’t The virus killed 100 times as many people as terrorism last year. Over half a million people in 2025 – more than one a ",
-    "link": "https://www.theguardian.com/commentisfree/2026/dec/02/millions-africa-dying-hiv-not-enough-profit-treating-it",
-    "sources": [
-     "Guardian"
-    ],
-    "hype": 1,
-    "age_h": 1.6
-   },
-   {
-    "title": "Allegiant Air to install Amazon Leo Wi-Fi, the last major U.S. carrier to add in-flight internet",
-    "summary": "Allegiant Air is adding Amazon Leo in-flight Wi-Fi, the last of the major U.S. carriers to pick an internet provider.",
-    "link": "https://www.cnbc.com/2026/12/02/allegiant-air-amazon-leo-wifi.html",
-    "sources": [
-     "CNBC"
-    ],
-    "hype": 1,
-    "age_h": 1.6
-   },
-   {
-    "title": "From Omaha to ukuleles: What set billionaire Buffett apart from the super-rich",
-    "summary": "Buffett's plainspoken approach to life and business set him apart from his peers - both in the world of finance and among the super-rich.",
-    "link": "https://www.bbc.co.uk/news/articles/c5y4jxy0lj0jo?at_medium=RSS&at_campaign=rss",
-    "sources": [
-     "BBC"
-    ],
-    "hype": 1,
-    "age_h": 1.7
+    "age_h": 2.8
    }
   ],
   "Science": [
    {
+    "title": "‘Goldmine’ of data from Gaia telescope unwraps mysteries of Milky Way",
+    "summary": "Finds of European mission include thousands of potential planets and nearest black hole to Earth – with more to come Astronomers have discovered dozens of dormant black holes and thousands of potential planets in more than a trillion…",
+    "link": "https://www.theguardian.com/science/2026/dec/02/goldmine-data-gaia-space-telescope-milky-way",
+    "sources": [
+     "Guardian"
+    ],
+    "hype": 1,
+    "age_h": 0.8
+   },
+   {
+    "title": "National Trust launches 'radical' river restoration",
+    "summary": "The National Trust is restoring a stretch of the River Cole at the Buscot and Coleshill Estate.",
+    "link": "https://www.bbc.co.uk/news/articles/cw4gn5z58e3ro?at_medium=RSS&at_campaign=rss",
+    "sources": [
+     "BBC"
+    ],
+    "hype": 1,
+    "age_h": 1.4
+   },
+   {
     "title": "NHS patients in England to be offered AI test that can predict heart attacks a decade in advance",
-    "summary": "World-first technology that detects hidden signs of inflammation in coronary arteries could help prevent thousands of deaths Thousands of patients in England are to be offered a world-first AI test that can predict the risk of heart attacks a decade in advance. Guidance published on Wednesday by the",
+    "summary": "World-first technology that detects hidden signs of inflammation in coronary arteries could help prevent thousands of deaths Thousands of patients in England are to be offered a world-first AI test that can predict the risk of heart…",
     "link": "https://www.theguardian.com/society/2026/dec/02/nhs-patients-england-ai-test-predict-heart-attack-risk",
     "sources": [
      "Guardian"
     ],
     "hype": 1,
-    "age_h": 1.6
+    "age_h": 3.8
    },
    {
     "title": "APOD: 2026 December 1 – Asteroids Didymos and Dimorphos After Impact",
-    "summary": "APOD Science APOD APOD: 2026 December 1 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation writte",
+    "summary": "APOD Science APOD APOD: 2026 December 1 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos!",
     "link": "https://science.nasa.gov/image-article/apod-2026-december-1-asteroids-didymos-and-dimorphos-after-impact/",
     "sources": [
      "NASA"
     ],
     "hype": 1,
-    "age_h": 2.5
+    "age_h": 4.8
    },
    {
     "title": "Shades of Autumn and Winter in Japan",
@@ -355,7 +372,7 @@
      "NASA"
     ],
     "hype": 1,
-    "age_h": 2.6
+    "age_h": 4.8
    },
    {
     "title": "'Gnarly' storm causes flash flooding and rescues across southern California",
@@ -365,17 +382,7 @@
      "BBC"
     ],
     "hype": 1,
-    "age_h": 5.0
-   },
-   {
-    "title": "Pentagon says China recently tested space weapon in Earth’s orbit",
-    "summary": "Chinese weapon system can reportedly attack another satellite, as Donald Trump says US also ‘testing a lot of things in space’ China recently tested a space weapon in Earth’s orbit, the US said on Tuesday, as military competition between the superpowers increasingly moves into space. “This event dem",
-    "link": "https://www.theguardian.com/world/2026/dec/02/china-space-weapons-test-pentagon-trump",
-    "sources": [
-     "Guardian"
-    ],
-    "hype": 1,
-    "age_h": 6.3
+    "age_h": 7.2
    },
    {
     "title": "England's waste mountains are growing. Why are they so hard to stop?",
@@ -385,7 +392,7 @@
      "BBC"
     ],
     "hype": 1,
-    "age_h": 6.3
+    "age_h": 8.5
    },
    {
     "title": "NASA Launches Foundation Model to Support Medical Research",
@@ -395,40 +402,40 @@
      "NASA"
     ],
     "hype": 1,
-    "age_h": 11.6
+    "age_h": 13.8
    },
    {
     "title": "What’s Up: December 2026 Skywatching Tips from NASA",
-    "summary": "A Spacecraft Visit, a Meteor Shower, and a Supermoon Europa Clipper swings past Earth, the Geminids meteor shower peaks under dark skies, and a supermoon closes out the year. Skywatching Highlights Transcript A spacecraft bound for Jupiter swings by Earth, one of the year’s best meteor showers light",
+    "summary": "A Spacecraft Visit, a Meteor Shower, and a Supermoon Europa Clipper swings past Earth, the Geminids meteor shower peaks under dark skies, and a supermoon closes out the year.",
     "link": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-december-2026-skywatching-tips-from-nasa/",
     "sources": [
      "NASA"
     ],
     "hype": 1,
-    "age_h": 14.6
+    "age_h": 16.8
    },
    {
     "title": "Hubble Spots Sea of Stars",
-    "summary": "An expanse of stars gleams in a rainbow of colors in this Nov. 25, 2026, image from NASA’s Hubble Space Telescope. This image, along with two others, focuses on an area of sky toward the galactic bulge, a densely packed, spherical region of stars that surrounds the center of a galaxy’s disk. These H",
+    "summary": "An expanse of stars gleams in a rainbow of colors in this Nov. 25, 2026, image from NASA’s Hubble Space Telescope. This image, along with two others, focuses on an area of sky toward the galactic bulge, a densely packed, spherical region…",
     "link": "https://www.nasa.gov/image-article/hubble-spots-sea-of-stars/",
     "sources": [
      "NASA"
     ],
     "hype": 1,
-    "age_h": 15.4
-   },
+    "age_h": 17.6
+   }
+  ],
+  "Health": [
    {
-    "title": "I was rescued by boat but heavy rain ruined my car",
-    "summary": "Ryan Nimmo was one of nearly 200 people who had to be rescued on Monday afternoon when water levels rose to about 6ft (1.8m) at Queen's Drive Retail Park in Kilmarnock.",
-    "link": "https://www.bbc.co.uk/news/videos/cm1j69r7l102o?at_medium=RSS&at_campaign=rss",
+    "title": "I took a Snapchat of her - two minutes later Ebony was gone",
+    "summary": "Ebony Morrice collapsed and died while at a concert with her mother after suffering a sudden cardiac arrest, just two days before her 18th birthday.",
+    "link": "https://www.bbc.co.uk/news/videos/ckge3xxyvl75o?at_medium=RSS&at_campaign=rss",
     "sources": [
      "BBC"
     ],
     "hype": 1,
-    "age_h": 16.1
-   }
-  ],
-  "Health": [
+    "age_h": 1.9
+   },
    {
     "title": "Public advised to get vaccinated after flu and Covid surge",
     "summary": "Latest figures show a sharp increase in flu and Covid hospital admissions across Northern Ireland.",
@@ -437,7 +444,7 @@
      "BBC"
     ],
     "hype": 1,
-    "age_h": 0.4
+    "age_h": 2.6
    },
    {
     "title": "Children prioritised for new hearts after NHS transplant policy criticised",
@@ -447,27 +454,27 @@
      "BBC"
     ],
     "hype": 1,
-    "age_h": 1.6
+    "age_h": 3.8
    },
    {
     "title": "NHS patients in England to be offered AI test that can predict heart attacks a decade in advance",
-    "summary": "World-first technology that detects hidden signs of inflammation in coronary arteries could help prevent thousands of deaths Thousands of patients in England are to be offered a world-first AI test that can predict the risk of heart attacks a decade in advance. Guidance published on Wednesday by the",
+    "summary": "World-first technology that detects hidden signs of inflammation in coronary arteries could help prevent thousands of deaths Thousands of patients in England are to be offered a world-first AI test that can predict the risk of heart…",
     "link": "https://www.theguardian.com/society/2026/dec/02/nhs-patients-england-ai-test-predict-heart-attack-risk",
     "sources": [
      "Guardian"
     ],
     "hype": 1,
-    "age_h": 1.6
+    "age_h": 3.8
    },
    {
     "title": "Millions in Africa are still dying from HIV. Why? Because there is not enough profit in treating it | Owen Jones",
-    "summary": "In the rich world, the virus stopped being a death sentence 30 years ago. But the pharma giants still influence decisions about who benefits from medical progress – and who doesn’t The virus killed 100 times as many people as terrorism last year. Over half a million people in 2025 – more than one a ",
+    "summary": "In the rich world, the virus stopped being a death sentence 30 years ago. But the pharma giants still influence decisions about who benefits from medical progress – and who doesn’t The virus killed 100 times as many people as terrorism…",
     "link": "https://www.theguardian.com/commentisfree/2026/dec/02/millions-africa-dying-hiv-not-enough-profit-treating-it",
     "sources": [
      "Guardian"
     ],
     "hype": 1,
-    "age_h": 1.6
+    "age_h": 3.8
    },
    {
     "title": "Thousands of one-year-olds invited for flu vaccine across England",
@@ -477,7 +484,7 @@
      "BBC"
     ],
     "hype": 1,
-    "age_h": 6.2
+    "age_h": 8.4
    },
    {
     "title": "New children's hospital now £130m over budget, says whistleblower",
@@ -487,17 +494,17 @@
      "BBC"
     ],
     "hype": 1,
-    "age_h": 13.6
+    "age_h": 15.8
    },
    {
     "title": "A dangerous gap in the law on cosmetic surgery | Letter",
-    "summary": "People should not have to be experts to know who is operating on them, writes Tim Lane , the president of the Royal College of Surgeons of England Your investigation into backstreet cosmetic surgeons is a stark reminder of the dangers that patients face when cosmetic surgery is not properly regulate",
+    "summary": "People should not have to be experts to know who is operating on them, writes Tim Lane , the president of the Royal College of Surgeons of England Your investigation into backstreet cosmetic surgeons is a stark reminder of the dangers that…",
     "link": "https://www.theguardian.com/lifeandstyle/2026/dec/01/a-dangerous-gap-in-the-law-on-cosmetic-surgery",
     "sources": [
      "Guardian"
     ],
     "hype": 1,
-    "age_h": 13.8
+    "age_h": 16.0
    },
    {
     "title": "Why Wham!’s Last Christmas could be a lifesaver",
@@ -507,184 +514,154 @@
      "Guardian"
     ],
     "hype": 1,
-    "age_h": 16.0
+    "age_h": 18.2
    },
    {
     "title": "Did teargas attacks by French riot police cause multiple miscarriages? Until we’re sure, the tactic must stop | Devi Sridhar",
-    "summary": "Female protesters have talked about abnormal periods and serious health problems. This can’t be dismissed as mere ‘stress’ This autumn, activists gathered the testimonies of more than 9,200 women and girls who reported exposure to teargas after nationwide protests in France in October. The findings ",
+    "summary": "Female protesters have talked about abnormal periods and serious health problems. This can’t be dismissed as mere ‘stress’ This autumn, activists gathered the testimonies of more than 9,200 women and girls who reported exposure to teargas…",
     "link": "https://www.theguardian.com/commentisfree/2026/dec/01/evidence-teargas-women-health-protests-france",
     "sources": [
      "Guardian"
     ],
     "hype": 1,
-    "age_h": 17.6
-   },
-   {
-    "title": "Man who lost two family members to diabetes reverses his own diagnosis",
-    "summary": "A County Antrim man who was diagnosed with prediabetes reduced his risk with diet and exercise.",
-    "link": "https://www.bbc.co.uk/news/articles/cwlym948yjyyo?at_medium=RSS&at_campaign=rss",
-    "sources": [
-     "BBC"
-    ],
-    "hype": 1,
-    "age_h": 20.6
+    "age_h": 19.8
    }
   ],
   "Sports": [
    {
     "title": "Thomas-Asante keeps up Coventry’s home comforts against stalling Ipswich",
-    "summary": "On the eve of this match, Gary O’Neil described how man-marking Frank Lampard was a thankless task as a midfielder, and on the sidelines the Coventry head coach again got the better of his opposite number, the pair the Premier League’s only English managers. Brandon Thomas-Asante recorded his first ",
+    "summary": "On the eve of this match, Gary O’Neil described how man-marking Frank Lampard was a thankless task as a midfielder, and on the sidelines the Coventry head coach again got the better of his opposite number, the pair the Premier League’s…",
     "link": "https://www.theguardian.com/football/2026/dec/01/coventry-ipswich-premier-league-match-report",
     "sources": [
      "BBC",
      "Guardian"
     ],
     "hype": 2,
-    "age_h": 8.7
+    "age_h": 10.9
    },
    {
-    "title": "Title race, Tynecastle teaser & tight margins - Premiership key issues",
-    "summary": "All 12 Scottish Premiership sides are involved in Wednesday evening games, but what are the key issues at the top and bottom of the table?",
-    "link": "https://www.bbc.co.uk/sport/football/articles/cr86876121z2o?at_medium=RSS&at_campaign=rss",
+    "title": "Australia v England: fifth and final men’s T20 cricket international – live",
+    "summary": "Over-by-over coverage from the fifth T20 in Canberra Sign up and get The Spin newsletter today | Mail Tanya 2nd over: Australia 15-0 (Owen 11, Marsh 4) Liam Dawson’s first over is a more expensive affair.",
+    "link": "https://www.theguardian.com/sport/live/2026/dec/02/australia-v-england-fifth-and-final-mens-t20-cricket-international-live",
+    "sources": [
+     "Guardian"
+    ],
+    "hype": 1,
+    "age_h": 0.1
+   },
+   {
+    "title": "Legend George auctions amputated toe",
+    "summary": "Darts legend Bobby George puts his amputated toe - which has been preserved in vodka for more than 20 years - up for auction to raise money for charity.",
+    "link": "https://www.bbc.co.uk/sport/darts/articles/c5n4eddv7n4eo?at_medium=RSS&at_campaign=rss",
     "sources": [
      "BBC"
     ],
     "hype": 1,
-    "age_h": 0.7
+    "age_h": 0.2
    },
    {
-    "title": "Emegha - the poster boy who could save Chelsea",
-    "summary": "Striker Emmanuel Emegha's impact has been the one real positive for Chelsea of late - so what's behind this success story and could he replace Joao Pedro?",
-    "link": "https://www.bbc.co.uk/sport/football/articles/c61k900r0yleo?at_medium=RSS&at_campaign=rss",
+    "title": "What’s wrong with Josh Allen, and can the Bills fix it?",
+    "summary": "The Buffalo quarterback remains one of the most dangerous players in the league. But, by his own high standards, his passing has been off this season By most measures, the Buffalo Bills are in great shape.",
+    "link": "https://www.theguardian.com/sport/2026/dec/02/josh-allen-buffalo-bills-nfl",
     "sources": [
-     "BBC"
+     "Guardian"
     ],
     "hype": 1,
-    "age_h": 0.8
+    "age_h": 0.3
    },
    {
-    "title": "Who am I? Plus today's other quizzes",
-    "summary": "Test your ball knowledge against today's Who Am I?, Five in Five and Brainteaser.",
-    "link": "https://www.bbc.co.uk/sport/football/articles/c5vg2vz178n8o?at_medium=RSS&at_campaign=rss",
+    "title": "MLB players and owners are officially at war: baseball’s battle of the century explained",
+    "summary": "The owners have locked out the players as they bid to implement a salary cap. We break down everything you need to know about this long-awaited off-field encounter The Major League Baseball Collective Bargaining Agreement, or CBA, is a…",
+    "link": "https://www.theguardian.com/sport/2026/dec/02/mlb-players-owners-lockout-baseball-cba",
     "sources": [
-     "BBC"
+     "Guardian"
     ],
     "hype": 1,
-    "age_h": 1.1
+    "age_h": 0.3
    },
    {
-    "title": "Staying in London for 53 days - how Arsenal schedule compares to rivals",
-    "summary": "The festive fixture schedule is one of the most chaotic periods in football, but Arsenal will not travel outside of London again until 16 January.",
-    "link": "https://www.bbc.co.uk/sport/football/articles/cq0mdx42exzgo?at_medium=RSS&at_campaign=rss",
+    "title": "Colchester say two players cut by smashed glass and one racially abused at Grimsby",
+    "summary": "Grimsby eject fan after Moses Sesay reports racist abuse Colchester say dressing-room window smashed Colchester’s manager, Danny Cowley, said two of his players were cut by glass after a window was smashed in their changing room after a…",
+    "link": "https://www.theguardian.com/football/2026/dec/02/colchester-grimsby-two-players-cut-smashed-glass-one-racially-abused",
     "sources": [
-     "BBC"
-    ],
-    "hype": 1,
-    "age_h": 1.3
-   },
-   {
-    "title": "Seven things Solak thinks in Week 13: Fernando Mendoza could be great, Jahmyr Gibbs should be MVP",
-    "summary": "Get ready for Week 13 with takes on Mendoza's first three starts, Gibbs' incredible season, the Seahawks' QB conundrum and more.",
-    "link": "https://www.espn.com/nfl/story/_/id/50648733/week-13-seven-things-solak-thinks-mendoza-gibbs-mvp",
-    "sources": [
-     "ESPN"
+     "Guardian"
     ],
     "hype": 1,
     "age_h": 1.4
    },
    {
-    "title": "NFL Power Rankings: Best and worst teams, plus an early look at the 2027 draft",
-    "summary": "How does every team stack up? We made our 1-32 list and went through early draft strategy for each team.",
-    "link": "https://www.espn.com/nfl/story/_/id/50645384/nfl-power-rankings-week-13-draft-position-needs-quarterbacks",
-    "sources": [
-     "ESPN"
-    ],
-    "hype": 1,
-    "age_h": 1.4
-   },
-   {
-    "title": "Did Man City make a mistake in selling Trafford to Leeds?",
-    "summary": "James Trafford will renew a frosty goalkeeping rivalry with Gianluigi Donnarumma on Wednesday when in-form Leeds United travel to Manchester City in the Premier League.",
-    "link": "https://www.bbc.co.uk/sport/football/articles/cm3vgnznd6zqo?at_medium=RSS&at_campaign=rss",
+    "title": "'Every cap gets better' - O'Sullivan equals Republic of Ireland record",
+    "summary": "Republic of Ireland midfielder Denise O'Sullivan reflects on equalling Emma Byrne's record of 134 caps against Poland in the first leg of the Women's World Cup play-off.",
+    "link": "https://www.bbc.co.uk/sport/football/articles/cwx2edg02362o?at_medium=RSS&at_campaign=rss",
     "sources": [
      "BBC"
     ],
     "hype": 1,
-    "age_h": 1.4
+    "age_h": 1.7
    },
    {
-    "title": "Manfred hopeful for '27 but notes players' lack of 'engagement' on cap proposal",
-    "summary": "MLB commissioner Rob Manfred expressed hope that a full season would be played in 2027 but noted that there's not been much engagement from the union on the topic of the salary cap.",
-    "link": "https://www.espn.com/mlb/story/_/id/50660261/manfred-hopeful-2027-notes-gulf-players-cap",
+    "title": "‘Toxic’ and ‘ludicrous’: dire form is feeding Manchester United fans’ sense of doom",
+    "summary": "Fury is growing in the stands at Old Trafford with two successive 4-0 defeats fuelling talk of relegation Twelve Premier League games in, Manchester United are in the miserable position of 19th, on to their second head coach, have sacked…",
+    "link": "https://www.theguardian.com/football/2026/dec/02/toxic-and-ludicrous-dire-form-is-feeding-manchester-united-fans-sense-of-doom",
     "sources": [
-     "ESPN"
+     "Guardian"
     ],
     "hype": 1,
-    "age_h": 1.5
+    "age_h": 1.8
    },
    {
-    "title": "Alabama plummets out of 12-team CFP field, Indiana jumps back in at No. 11",
-    "summary": "Alabama fell out of the CFP's top 12 after its stunning loss to Auburn, while Indiana, which appeared to be on the outside looking in last week, moved back in at No. 11.",
-    "link": "https://www.espn.com/college-football/story/_/id/50657985/alabama-12-team-cfp-field-indiana-no-11-latest-rankings",
+    "title": "Football prophecies: the grandchildren who were correctly predicted to play for their country | The Knowledge",
+    "summary": "Plus: perfectly sequential league tables, career resurrections (part II) and keepers scoring on their debuts Mail us with all of your questions and answers “I heard on commentary during Wales v Portugal that Harry Wilson’s grandad put a…",
+    "link": "https://www.theguardian.com/football/2026/dec/02/football-prophecies-the-grandchildren-who-were-correctly-predicted-to-play-for-their-country",
     "sources": [
-     "ESPN"
+     "Guardian"
     ],
     "hype": 1,
-    "age_h": 1.5
+    "age_h": 1.8
+   },
+   {
+    "title": "Oli McBurnie works tirelessly for Hull City – now he’s the most in-form striker in Europe",
+    "summary": "The throwback forward’s run of five goals from six shots has helped Hull jump up to ninth in the Premier League table By Opta Analyst Playing as the lone centre-forward for a team like Hull City can be a thankless task.",
+    "link": "https://www.theguardian.com/football/2026/dec/02/oli-mcburnie-hull-city-striker-premier-league-table",
+    "sources": [
+     "Guardian"
+    ],
+    "hype": 1,
+    "age_h": 1.8
    }
   ],
   "Entertainment": [
    {
     "title": "Channel 4 withdraws Huw Edwards documentary",
-    "summary": "Channel pulls programme shortly before broadcast after ‘unprecedented representations’ by child abuse survivors and campaigners Late retreat on Huw Edwards documentary will not spare Channel 4 bosses hard questions Channel 4 was thrown into crisis after a last-minute decision to pull its controversi",
+    "summary": "Channel pulls programme shortly before broadcast after ‘unprecedented representations’ by child abuse survivors and campaigners Late retreat on Huw Edwards documentary will not spare Channel 4 bosses hard questions Channel 4 was thrown…",
     "link": "https://www.theguardian.com/media/2026/dec/01/channel-4-withdraws-huw-edwards-documentary",
     "sources": [
      "BBC",
      "Guardian"
     ],
     "hype": 2,
-    "age_h": 4.2
+    "age_h": 0.2
    },
    {
     "title": "Michael Caine: a life in pictures",
-    "summary": "From humble beginnings, actor Michael Caine, who has died aged 93, became a national treasure and cultural icon. Here we look back at his life and work • A sensationally charismatic actor who became a movie brand – Peter Bradshaw on Michael Caine • Michael Caine, icon of British cinema, dies aged 93",
+    "summary": "From humble beginnings, actor Michael Caine, who has died aged 93, became a national treasure and cultural icon. Here we look back at his life and work • A sensationally charismatic actor who became a movie brand – Peter Bradshaw on…",
     "link": "https://www.theguardian.com/film/gallery/2026/dec/01/michael-caine-a-life-in-pictures",
     "sources": [
      "BBC",
      "Guardian"
     ],
     "hype": 2,
-    "age_h": 13.1
+    "age_h": 15.3
    },
    {
-    "title": "Milan’s La Scala to drop blackface from Otello for first time in its history",
-    "summary": "Decision to abandon practice in new production of Verdi’s opera reignites debate in Italy Milan’s prestigious La Scala will break with tradition by abandoning blackface in Otello when the Giuseppe Verdi opera opens the season next week. It is the first time La Scala has dispensed with blackface in t",
-    "link": "https://www.theguardian.com/world/2026/dec/02/milan-la-scala-drop-blackface-otello-verdi-opera",
+    "title": "Pedro Pascal recalls traumatic, nomadic childhood",
+    "summary": "NPR's Leila Fadel speaks with actor Pedro Pascal about his role in the new film \"Behemoth!\" in which he plays a cellist working as a session musician in Los Angeles while navigating a midlife crisis.",
+    "link": "https://www.npr.org/2026/12/02/nx-s1-5893354/pedro-pascal-recalls-traumatic-nomadic-childhood",
     "sources": [
-     "Guardian"
+     "NPR"
     ],
     "hype": 1,
-    "age_h": 0.6
-   },
-   {
-    "title": "‘I never thought I was making a western’: 60 years of The Good, the Bad and the Ugly – in pictures",
-    "summary": "Six decades on, Sergio Leone’s iconic spaghetti western stands up as one of the most influential films ever made. A new book explores its explosive standoffs – both on and off camera Continue reading...",
-    "link": "https://www.theguardian.com/film/gallery/2026/dec/02/i-never-thought-i-was-making-a-western-60-years-of-the-good-the-bad-and-the-ugly-in-pictures",
-    "sources": [
-     "Guardian"
-    ],
-    "hype": 1,
-    "age_h": 0.6
-   },
-   {
-    "title": "Sir Michael Caine 'blew the doors off life': Royal Family leads tributes to acting legend",
-    "summary": "The star of films including The Italian Job, Get Carter and The Dark Knight has died at the age of 93.",
-    "link": "https://www.bbc.co.uk/news/articles/cr89487pl9xyo?at_medium=RSS&at_campaign=rss",
-    "sources": [
-     "BBC"
-    ],
-    "hype": 1,
-    "age_h": 1.2
+    "age_h": 0.1
    },
    {
     "title": "Ugandan music legend Jose Chameleone dies aged 47",
@@ -694,47 +671,67 @@
      "BBC"
     ],
     "hype": 1,
-    "age_h": 1.2
+    "age_h": 0.4
+   },
+   {
+    "title": "‘I haven’t drawn dogs doing heroin!’ The children’s book inspired by David Bowie and Iggy Pop’s Berlin debauchery",
+    "summary": "What do you get when you tell the story of Bowie and Iggy’s Berlin years in the style of Beatrix Potter? Perhaps the most beguiling and strangely moving book of the year … ‘There was a kind of magic in their relationship, and I tried to…",
+    "link": "https://www.theguardian.com/books/2026/dec/02/david-bowie-iggy-pop--berlin-years-walton-ford-dog-song-childrens-book",
+    "sources": [
+     "Guardian"
+    ],
+    "hype": 1,
+    "age_h": 1.8
+   },
+   {
+    "title": "Jacqueline Wilson among Radio 4's festive Today editors",
+    "summary": "Other hosts include astronaut Dr Rosemary Coogan and fashion magazine editor Edward Enninful.",
+    "link": "https://www.bbc.co.uk/news/articles/cmwy8l3dwz4do?at_medium=RSS&at_campaign=rss",
+    "sources": [
+     "BBC"
+    ],
+    "hype": 1,
+    "age_h": 2.0
+   },
+   {
+    "title": "Milan’s La Scala to drop blackface from Otello for first time in its history",
+    "summary": "Decision to abandon practice in new production of Verdi’s opera reignites debate in Italy Milan’s prestigious La Scala will break with tradition by abandoning blackface in Otello when the Giuseppe Verdi opera opens the season next week.",
+    "link": "https://www.theguardian.com/world/2026/dec/02/milan-la-scala-drop-blackface-otello-verdi-opera",
+    "sources": [
+     "Guardian"
+    ],
+    "hype": 1,
+    "age_h": 2.8
+   },
+   {
+    "title": "‘I never thought I was making a western’: 60 years of The Good, the Bad and the Ugly – in pictures",
+    "summary": "Six decades on, Sergio Leone’s iconic spaghetti western stands up as one of the most influential films ever made. A new book explores its explosive standoffs – both on and off camera Continue reading...",
+    "link": "https://www.theguardian.com/film/gallery/2026/dec/02/i-never-thought-i-was-making-a-western-60-years-of-the-good-the-bad-and-the-ugly-in-pictures",
+    "sources": [
+     "Guardian"
+    ],
+    "hype": 1,
+    "age_h": 2.8
+   },
+   {
+    "title": "Sir Michael Caine 'blew the doors off life': Royal Family leads tributes to acting legend",
+    "summary": "The star of films including The Italian Job, Get Carter and The Dark Knight has died at the age of 93.",
+    "link": "https://www.bbc.co.uk/news/articles/cr89487pl9xyo?at_medium=RSS&at_campaign=rss",
+    "sources": [
+     "BBC"
+    ],
+    "hype": 1,
+    "age_h": 3.4
    },
    {
     "title": "TV tonight: a moody, twisty thriller about a rockstar’s live-in carer",
-    "summary": "Past lives and hidden grievances come to light in Channel 4’s Careless. Plus: the final leg of Celebrity Race Across the World. Here’s what to watch this evening Wednesday, 9pm, Channel 4 Robbie Summerhill is confident but sensitive; capable but modest; fun but practical. In fact, when Sydney music ",
+    "summary": "Past lives and hidden grievances come to light in Channel 4’s Careless. Plus: the final leg of Celebrity Race Across the World.",
     "link": "https://www.theguardian.com/tv-and-radio/2026/dec/02/tv-tonight-a-moody-twisty-thriller-about-a-rockstars-live-in-carer",
     "sources": [
      "Guardian"
     ],
     "hype": 1,
-    "age_h": 1.4
-   },
-   {
-    "title": "Russell Brand faces new allegation as woman tells BBC of alleged sexual assault",
-    "summary": "Alexis, not her real name, says Brand sexually assaulted her shortly after meeting at a comedy club in 2006.",
-    "link": "https://www.bbc.co.uk/news/articles/cq4gn9py2g42o?at_medium=RSS&at_campaign=rss",
-    "sources": [
-     "BBC"
-    ],
-    "hype": 1,
-    "age_h": 1.5
-   },
-   {
-    "title": "I spent 90 minutes with Michael Caine three years ago. It taught me a lot about love",
-    "summary": "There’s fame and there’s Michael Caine fame. But what does six decades of being a top-tier icon do to your sense of fun, family – and frailty? Michael Caine dies aged 93 A life in pictures Peter Bradshaw on Caine’s legacy These days, interviewers never get proper time with movie stars. That is the r",
-    "link": "https://www.theguardian.com/film/2026/dec/02/michael-caine-interview-2023",
-    "sources": [
-     "Guardian"
-    ],
-    "hype": 1,
-    "age_h": 1.6
-   },
-   {
-    "title": "The 20 best songs of 2026",
-    "summary": "In a list voted on by 34 Guardian writers, the Tubs precision tool an indie-disco classic, Madonna rolls back the years and Olivia Rodrigo crafts a masterclass in new-wave pop *** 20 Continue reading...",
-    "link": "https://www.theguardian.com/music/ng-interactive/2026/dec/02/the-20-best-songs-of-2026",
-    "sources": [
-     "Guardian"
-    ],
-    "hype": 1,
-    "age_h": 1.6
+    "age_h": 3.6
    }
   ]
  }

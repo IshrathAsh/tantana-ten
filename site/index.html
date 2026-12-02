@@ -3,114 +3,194 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#eadfc6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1b1713" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#e6dcc4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14110d" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/playfair-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/libre-franklin-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <title>Tantana Ten</title>
 <style>
-/* Old-newspaper look: newsprint paper, black ink, serif type, ruled lines.
-   Dark mode = "night edition" (sepia paper, cream ink).
-   The logo is a CSS mask, so it is re-inked automatically in both editions. */
-:root{--bg:#eadfc6;--paper:#f4ecd8;--ink:#1c1812;--mute:#6a5f4b;--line:#b9aa88;--acc:#8a1c1c;
-  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .27  0 0 0 0 .15  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-@media (prefers-color-scheme:dark){:root{--bg:#1b1713;--paper:#251f18;--ink:#eadcbf;--mute:#a39579;--line:#4d4334;--acc:#d9a35f}}
+/* ---------- Fonts (self-hosted, SIL OFL): Playfair Display, Source Serif 4, Libre Franklin ---------- */
+@font-face{font-family:"Playfair Display";font-weight:900;font-style:normal;font-display:swap;src:url(fonts/playfair-display-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/playfair-display-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/playfair-display-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/source-serif-4-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/source-serif-4-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/source-serif-4-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Libre Franklin";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/libre-franklin-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Libre Franklin";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/libre-franklin-latin-700-normal.woff2) format("woff2")}
+
+/* ---------- Design tokens ---------- */
+:root{
+  --paper:#e6dcc4;      /* newsprint, a little yellowed */
+  --sheet:#f3ecda;      /* the page you read, brighter than the desk */
+  --ink:#1b1713;
+  --ink-2:#2e2922;      /* body copy: softer than headlines */
+  --mute:#6b604d;
+  --hair:rgba(27,23,19,.30);
+  --accent:#8c2b1d;     /* oxblood, like a second ink colour */
+  --head:"Playfair Display","Bodoni 72",Didot,Georgia,serif;
+  --body:"Source Serif 4",Charter,"Iowan Old Style",Georgia,serif;
+  --ui:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
+  --gut:20px;
+  /* fine paper grain + large soft stains, both SVG noise (no image files) */
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .28  0 0 0 0 .20  0 0 0 0 .10  0 0 0 .24 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  --stain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='s'><feTurbulence type='fractalNoise' baseFrequency='.006 .009' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .40  0 0 0 0 .18  0 0 0 .55 -.08'/></filter><rect width='100%' height='100%' filter='url(%23s)'/></svg>");
+  --edge:rgba(96,62,20,.22);
+  --lift:0 1px 0 rgba(255,255,255,.5) inset,0 0 0 1px rgba(27,23,19,.16),0 2px 3px rgba(40,26,8,.12),0 18px 30px -16px rgba(40,26,8,.55);
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#14110d;--sheet:#1e1a14;--ink:#efe6cf;--ink-2:#d6ccb3;--mute:#9d9078;--hair:rgba(239,230,207,.24);--accent:#e3a460;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .90  0 0 0 0 .80  0 0 0 0 .60  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  --stain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='s'><feTurbulence type='fractalNoise' baseFrequency='.006 .009' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .12  0 0 0 .5 -.1'/></filter><rect width='100%' height='100%' filter='url(%23s)'/></svg>");
+  --edge:rgba(0,0,0,.45);
+  --lift:0 1px 0 rgba(255,255,255,.05) inset,0 0 0 1px rgba(239,230,207,.14),0 20px 34px -16px rgba(0,0,0,.8);
+}}
+
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:var(--bg) var(--grain);color:var(--ink);
-  font:17px/1.5 Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;
-  display:flex;flex-direction:column;overflow:hidden;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;
+  background:var(--paper);background-image:var(--stain),var(--grain);
+  color:var(--ink);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  padding:env(safe-area-inset-top) max(var(--gut),env(safe-area-inset-right)) env(safe-area-inset-bottom) max(var(--gut),env(safe-area-inset-left))}
+/* aged edges of the paper */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 45%,transparent 52%,var(--edge) 100%)}
+.mast,main{position:relative;z-index:1}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 i{font-style:normal}
+h1,h2,p{margin:0}
 
-/* The logo, inked from logo.png */
-.logo{display:block;width:min(100%,330px);aspect-ratio:1400/461;margin:0;background:var(--ink);
+/* ---------- Logo (CSS mask, so it is re-inked in both editions) ---------- */
+.logo{display:block;width:min(100%,340px);aspect-ratio:1400/461;background:var(--ink);
   -webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat}
 
-/* Masthead */
-.mast{max-width:560px;width:100%;margin:10px auto 0;border-top:4px double var(--ink);border-bottom:1px solid var(--ink);padding:6px 0 8px;text-align:center}
-.mast-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);min-height:22px}
-.brand{display:flex;justify-content:center;align-items:center;margin:4px 0 2px}
-.brand .logo{width:min(78%,300px)}
-.tag{font-size:12px;font-style:italic;color:var(--mute)}
-#change{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--ink);padding:0 0 1px}
+/* ---------- Masthead ---------- */
+.mast{width:100%;max-width:560px;margin:14px auto 0}
+.brand{display:flex;justify-content:center;padding:0 0 8px}
+.brand .logo{width:min(80%,310px)}
+.dateline{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:10px;
+  border-top:1px solid var(--ink);border-bottom:3px double var(--ink);padding:7px 0 6px;
+  font:500 10px/1.2 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.dateline>*{white-space:nowrap}
+.dateline .l{justify-self:start;color:var(--mute)}
+.yr{display:none}
+@media (min-width:430px){.yr{display:inline}}
+.dateline .c{justify-self:center;text-align:center}
+#change{justify-self:end;font:700 10px/1.2 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);padding:6px 0 6px 8px;margin:-6px 0}
 
-main{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:520px;width:100%;margin:0 auto;min-height:0}
-.dots{display:flex;gap:4px;justify-content:center;margin:0 0 12px}
-.dots i{flex:1;max-width:40px;height:2px;background:var(--line);transform-origin:left}
-.dots i.on{background:var(--ink)}
+/* ---------- Reading column ---------- */
+main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:560px;margin:0 auto;padding:12px 0 10px}
+.prog{display:flex;gap:4px;margin:0 0 14px}
+.prog i{flex:1;height:3px;background:var(--hair);transform-origin:left}
+.prog i.on{background:var(--ink)}
 
-/* The card is a newspaper clipping, with the rest of the paper stacked underneath */
-.stage{position:relative;flex:0 1 470px;min-height:300px;margin-bottom:22px;touch-action:pan-y}
-.ghost,.card{position:absolute;inset:0;background:var(--paper) var(--grain);border:1px solid var(--ink);border-radius:2px}
-.ghost{box-shadow:3px 3px 0 rgba(28,24,18,.12)}
-.g1{transform:translateY(9px) scale(.965) rotate(-1.2deg);z-index:1}
-.g2{transform:translateY(18px) scale(.93) rotate(1.4deg);z-index:0}
-.card{z-index:2;border-top:5px double var(--ink);padding:16px 20px 14px;display:flex;flex-direction:column;
-  box-shadow:4px 4px 0 rgba(28,24,18,.18);user-select:none;will-change:transform;transition:transform .25s ease,opacity .25s ease}
-.card.drag{transition:none;box-shadow:10px 12px 0 rgba(28,24,18,.14)}
-.card .n{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;
-  border-bottom:1px solid var(--line);padding-bottom:8px}
-.hype{color:var(--ink);border:1px solid var(--ink);padding:1px 7px;white-space:nowrap;letter-spacing:.1em}
-.hype b{font-weight:400;letter-spacing:1px}
+.stage{position:relative;flex:1 1 auto;min-height:340px;max-height:640px;margin-bottom:20px;touch-action:pan-y}
+.ghost,.card{position:absolute;inset:0;background-color:var(--sheet);background-image:var(--grain);border-radius:2px}
+.ghost{box-shadow:var(--lift)}
+.g1{transform:translateY(8px) scale(.968) rotate(-.9deg);z-index:1}
+.g2{transform:translateY(16px) scale(.936) rotate(1.1deg);z-index:0}
+
+/* the clipping you are reading */
+.card{z-index:2;display:flex;flex-direction:column;padding:30px var(--gut) 14px;box-shadow:var(--lift);
+  user-select:none;-webkit-user-select:none;will-change:transform;transition:transform .25s ease,opacity .25s ease;
+  text-shadow:0 0 .6px rgba(27,23,19,.28)}
+@media (prefers-color-scheme:dark){.card{text-shadow:none}}
+.card,.card *{touch-action:pan-y}
+.card::before{content:"";position:absolute;left:var(--gut);right:var(--gut);top:14px;height:6px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)}
+.card.drag{transition:none;cursor:grabbing}
+
+.kick{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sec{font:700 11px/1 var(--ui);letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.hype{font:500 10px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.hype b{font-weight:400;letter-spacing:.08em;color:var(--accent);font-size:11px}
 .st{display:inline-block}
-.st.off{opacity:.25}
-.card h2{font:700 25px/1.12 "Didot","Bodoni 72","Playfair Display",Georgia,"Times New Roman",serif;margin:0 0 12px;letter-spacing:-.01em}
-.card p{margin:0;flex:1;overflow:auto;text-align:justify;hyphens:auto;-webkit-hyphens:auto;font-size:16.5px;line-height:1.5}
-.card p::first-letter{float:left;font:700 3.1em/.82 Georgia,serif;padding:4px 7px 0 0}
-.card .src{margin-top:12px;border-top:1px solid var(--line);padding-top:8px;font-size:12px;font-style:italic;color:var(--mute);display:flex;justify-content:space-between;gap:12px;align-items:center}
-.card .cp{font-size:12px;font-style:italic;color:var(--ink);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.st.off{opacity:.22}
 
-.hint{text-align:center;color:var(--mute);font-size:12px;font-style:italic;margin-top:4px;min-height:18px}
-.navrow{display:flex;justify-content:space-between;margin-top:4px}
-.nav{padding:10px 4px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
-.nav:disabled{opacity:.25;cursor:default}
+.card h2{font:900 clamp(26px,7.4vw,33px)/1.08 var(--head);letter-spacing:-.012em;margin:12px 0 12px;text-wrap:balance;color:var(--ink)}
+.by{display:flex;gap:6px;align-items:baseline;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:7px 0;margin:0 0 14px;
+  font:italic 400 13.5px/1.35 var(--body);color:var(--mute)}
+.by b{font:700 9.5px/1 var(--ui);letter-spacing:.16em;text-transform:uppercase;font-style:normal;color:var(--ink);flex:none}
+.card .txt{flex:1;min-height:0;overflow:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent);color:var(--ink-2);font-size:18px;line-height:1.6;text-align:left;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty}
+.card .txt::first-letter{float:left;font:900 3.5em/.8 var(--head);padding:.07em .09em 0 0;color:var(--ink)}
+.card .txt::-webkit-scrollbar{display:none}
+.card .txt:not(.none)::after{content:"\00a0\25A0";font-size:.5em;vertical-align:.18em;color:var(--accent)} /* end-of-story mark */
+.card h2.long{font-size:clamp(22px,6.1vw,27px);line-height:1.12}
+.card .txt.none{font-style:italic;color:var(--mute);text-align:left}
+.card .txt.none::first-letter{all:unset}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;border-top:1px solid var(--ink);padding-top:9px;
+  font:500 10px/1 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.cp{font:700 10px/1 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--ink);padding:8px 0 3px}
 
-/* Section picker + end screen */
+/* ---------- Page controls ---------- */
+.hint{text-align:center;font:italic 400 12.5px/1 var(--body);color:var(--mute);min-height:14px;margin:0 0 4px}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-top:1px solid var(--hair)}
+.nav button{min-height:46px;font:700 10.5px/1 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.nav .b{justify-self:start;padding-right:18px;color:var(--mute)}
+.nav .n{justify-self:end;padding-left:18px}
+.nav button:disabled{opacity:.25;cursor:default}
+.nav .f{font:italic 400 13px/1 var(--head);letter-spacing:.04em;color:var(--mute)}
+
+/* ---------- Section picker + end ---------- */
 .center{text-align:center}
-.center h2{font:700 28px/1.1 "Didot","Bodoni 72","Playfair Display",Georgia,serif;margin:0 0 8px}
-.center p{color:var(--mute);font-style:italic;margin:0 0 18px}
-.cats{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:4px 0 20px;border-top:1px solid var(--ink);border-left:1px solid var(--ink)}
-.cat{border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:14px;text-align:left;font-size:13px;letter-spacing:.12em;text-transform:uppercase;transition:background .2s,color .2s}
-.cat[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.go{background:var(--ink);color:var(--bg);padding:14px 20px;letter-spacing:.14em;text-transform:uppercase;font-size:13px;width:100%;border-radius:2px}
-.go:disabled{opacity:.3}
-.thirty{display:inline-block;font-size:26px;letter-spacing:.3em;margin:0 0 14px;transform:rotate(-4deg)}
+.center .eyebrow{font:700 10.5px/1 var(--ui);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.center h2{font:900 clamp(30px,8.5vw,40px)/1.04 var(--head);letter-spacing:-.015em;margin:0 0 10px;text-wrap:balance}
+.center p{font:italic 400 15px/1.45 var(--body);color:var(--mute);margin:0 auto 22px;max-width:30ch}
+.cats{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink);border-left:1px solid var(--ink);margin:0 0 20px}
+.cat{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 16px;text-align:left;
+  border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);font:700 18px/1 var(--head);transition:background .2s,color .2s}
+.cat:last-child:nth-child(odd){grid-column:1/-1}
+.cat .mk{font:500 13px/1 var(--ui);opacity:0}
+.cat[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.cat[aria-pressed=true] .mk{opacity:1}
+.go{display:block;width:100%;min-height:52px;background:var(--ink);color:var(--paper);font:700 11.5px/1 var(--ui);letter-spacing:.2em;text-transform:uppercase;border-radius:1px}
+.go:disabled{opacity:.28}
+.thirty{display:inline-block;font:italic 400 28px/1 var(--head);letter-spacing:.28em;margin:0 0 16px;color:var(--accent);transform:rotate(-3deg)}
+.small{display:block;margin-top:10px;font:500 10px/1 var(--ui);letter-spacing:.16em;text-transform:uppercase;font-style:normal}
 
-/* Splash: the logo is "printed" once per visit */
-#splash{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:14px;
-  background:var(--bg) var(--grain);transition:opacity .45s ease}
+/* ---------- Splash ---------- */
+#splash{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:16px;background:var(--paper);background-image:var(--stain),var(--grain);transition:opacity .45s ease}
 #splash.out{opacity:0;pointer-events:none}
 #splash .logo{width:min(84vw,480px)}
-.splash-tag{font-size:13px;font-style:italic;color:var(--mute)}
+.splash-tag{font:italic 400 14px/1 var(--body);color:var(--mute)}
 
-/* ---------- Motion (off when the phone asks for reduced motion) ---------- */
+/* ---------- Wider screens: a centred broadsheet column ---------- */
+@media (min-width:700px){
+  .mast,main{max-width:600px}
+  .brand .logo{width:min(80%,360px)}
+  .card{padding:34px 28px 16px}
+  .card::before{left:28px;right:28px}
+  .card h2{font-size:36px}
+  .card .txt{font-size:18px}
+  :root{--gut:28px}
+}
+
+/* ---------- Motion (off when the device asks for reduced motion) ---------- */
 @media (prefers-reduced-motion:no-preference){
   #splash .logo{animation:ink 1.15s cubic-bezier(.65,0,.25,1) backwards}
   .splash-tag{animation:rise .6s .95s backwards}
-  /* the next clipping rises from the stack */
   .card.enter{animation:deal .42s cubic-bezier(.2,.9,.25,1.12) backwards}
   .card.first{animation:dealFirst .65s cubic-bezier(.2,.9,.25,1.05) backwards}
   .card.enter h2,.card.first h2{animation:rise .5s .12s backwards}
-  .card.enter p,.card.first p{animation:rise .5s .2s backwards}
+  .card.enter .txt,.card.first .txt{animation:rise .5s .2s backwards}
   .card.enter .st:not(.off),.card.first .st:not(.off){animation:stamp .34s calc(.38s + var(--d)) cubic-bezier(.2,1.6,.4,1) backwards}
-  .ghost{transition:transform .3s ease}
-  .dots i.cur{animation:grow .5s ease backwards}
+  .prog i.cur{animation:grow .5s ease backwards}
   .cat{animation:rise .4s calc(var(--k) * 45ms) backwards}
   .thirty{animation:thud .6s .1s cubic-bezier(.2,.9,.3,1.25) backwards}
-  .center h2.late,.center p.late{animation:rise .5s .55s backwards}
-  .nav,.go,.cat{transition:transform .12s ease,opacity .2s}
-  .nav:active,.go:active,.cat:active{transform:scale(.96)}
+  .late{animation:rise .5s .55s backwards}
+  .nav button,.go,.cat{transition:transform .12s ease,opacity .2s,background .2s,color .2s}
+  .nav button:active,.go:active,.cat:active{transform:scale(.96)}
 }
 @keyframes ink{from{clip-path:inset(0 100% 0 0);opacity:.15}to{clip-path:inset(0 0 0 0);opacity:1}}
 @keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-@keyframes deal{from{transform:translateY(9px) scale(.965) rotate(-1.2deg);opacity:.75}to{transform:none;opacity:1}}
+@keyframes deal{from{transform:translateY(8px) scale(.968) rotate(-.9deg);opacity:.75}to{transform:none;opacity:1}}
 @keyframes dealFirst{from{transform:translateY(70px) scale(.95) rotate(2.2deg);opacity:0}to{transform:none;opacity:1}}
 @keyframes stamp{from{transform:scale(2.7) rotate(-28deg);opacity:0}to{transform:none;opacity:1}}
 @keyframes grow{from{transform:scaleX(0)}to{transform:none}}
-@keyframes thud{0%{transform:scale(3.2) rotate(-16deg);opacity:0;filter:blur(3px)}55%{opacity:1}100%{transform:scale(1) rotate(-4deg);filter:none}}
+@keyframes thud{0%{transform:scale(3.2) rotate(-16deg);opacity:0;filter:blur(3px)}55%{opacity:1}100%{transform:scale(1) rotate(-3deg);filter:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -121,9 +201,8 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:
 try { if (sessionStorage.getItem("seen") || matchMedia("(prefers-reduced-motion: reduce)").matches) document.getElementById("splash").remove(); else sessionStorage.setItem("seen", "1"); } catch {}
 </script>
 <header class="mast">
-  <div class="mast-top"><span id="edition"></span><button id="change" hidden>Sections</button></div>
   <div class="brand"><h1 class="logo" id="title" role="img" aria-label="Tantana Ten"></h1></div>
-  <div class="tag">Ten stories. Then you're done.</div>
+  <div class="dateline"><span class="l" id="issue"></span><span class="c"><span id="edition"></span><span class="yr" id="year"></span></span><button id="change" hidden>Sections</button></div>
 </header>
 <main id="main" aria-live="polite"></main>
 <script>
@@ -136,8 +215,10 @@ const store = {
   set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const fmtDate = d => d.toLocaleDateString([], {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+const fmtDate = d => d.toLocaleDateString([], {weekday:"long", month:"long", day:"numeric"});
+const dayOfYear = d => Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5);
 const buzz = () => { try { navigator.vibrate && navigator.vibrate(8); } catch {} };
+const list = a => a.length < 2 ? a.join("") : a.slice(0,-1).join(", ") + " & " + a[a.length-1];
 
 // Resolves when the splash has finished (immediately if there is none).
 const splashDone = new Promise(res => {
@@ -147,7 +228,8 @@ const splashDone = new Promise(res => {
   splash.onclick = hide; setTimeout(hide, 2100);
 });
 
-$("#edition").textContent = fmtDate(new Date());
+function setIssue(d){ $("#edition").textContent = fmtDate(d); $("#year").textContent = ", " + d.getFullYear(); $("#issue").textContent = "No. " + dayOfYear(d); }
+setIssue(new Date());
 
 async function load(){
   try {
@@ -158,7 +240,7 @@ async function load(){
     main.innerHTML = `<div class="center"><h2>Can't load stories</h2><p>Check your connection and reopen.</p></div>`;
     return;
   }
-  $("#edition").textContent = fmtDate(new Date(data.generated));
+  setIssue(new Date(data.generated));
   picked = (store.get("topics") || []).filter(t => data.categories[t]);
   await splashDone;
   picked.length ? start() : chooser();
@@ -167,8 +249,8 @@ async function load(){
 function chooser(){
   changeBtn.hidden = true;
   const names = Object.keys(data.categories).filter(c => data.categories[c].length);
-  main.innerHTML = `<div class="center"><h2>Choose your sections</h2><p>Ten stories from the sections you pick. Then the paper ends.</p></div>
-    <div class="cats">${names.map((n,k) => `<button class="cat" style="--k:${k}" aria-pressed="${picked.includes(n)}" data-n="${esc(n)}">${esc(n)}</button>`).join("")}</div>
+  main.innerHTML = `<div class="center"><div class="eyebrow">Your edition</div><h2>Choose your sections</h2><p>Ten stories from the sections you pick. Then the paper ends.</p></div>
+    <div class="cats">${names.map((n,k) => `<button class="cat" style="--k:${k}" aria-pressed="${picked.includes(n)}" data-n="${esc(n)}"><span>${esc(n)}</span><span class="mk" aria-hidden="true">✓</span></button>`).join("")}</div>
     <button class="go" id="go" ${picked.length?"":"disabled"}>Print my ten</button>`;
   main.querySelectorAll(".cat").forEach(b => b.onclick = () => {
     const n = b.dataset.n, on = !picked.includes(n);
@@ -200,17 +282,19 @@ function render(kind = "enter"){
   if (i >= deck.length) return done();
   const s = deck[i], h = Math.min(5, Math.max(1, s.hype || 1)), left = deck.length - 1 - i;
   const stars = Array.from({length:5}, (_,k) => `<i class="st${k>=h?" off":""}" style="--d:${k*65}ms">★</i>`).join("");
-  main.innerHTML = `<div class="dots" aria-hidden="true">${deck.map((_,k)=>`<i class="${k<=i?"on":""}${k===i?" cur":""}"></i>`).join("")}</div>
+  const srcs = [...new Set(s.sources.map(x => x.replace(/^YouTube\s*/i, "")))];
+  main.innerHTML = `<div class="prog" aria-hidden="true">${deck.map((_,k)=>`<i class="${k<=i?"on":""}${k===i?" cur":""}"></i>`).join("")}</div>
     <div class="stage">${left>1?'<div class="ghost g2"></div>':""}${left>0?'<div class="ghost g1"></div>':""}
-      <article class="card ${kind}" id="card" tabindex="0">
-      <div class="n"><span>No. ${i+1} of ${deck.length} · ${esc(s.topic)}</span>
-        <span class="hype" role="img" title="Carried by ${s.sources.length} source${s.sources.length>1?"s":""}: ${esc(s.sources.join(", "))}" aria-label="Hype ${h} of 5">Hype <b>${stars}</b></span></div>
-      <h2>${esc(s.title)}</h2>
-      <p>${esc(s.summary)}</p>
-      <div class="src"><span>${esc(s.sources.slice(0,3).join(", "))}</span><button class="cp" id="cp" type="button">Copy source link</button></div>
-    </article></div>
+      <article class="card ${kind}" id="card" tabindex="0" aria-label="Story ${i+1} of ${deck.length}">
+        <div class="kick"><span class="sec">${esc(s.topic)}</span>
+          <span class="hype" role="img" aria-label="Hype ${h} of 5" title="Carried by ${s.sources.length} source${s.sources.length>1?"s":""}">Hype <b>${stars}</b></span></div>
+        <h2${s.title.length > 72 ? ' class="long"' : ""}>${esc(s.title)}</h2>
+        <div class="by"><b>Reported by</b><span>${esc(list(srcs))}</span></div>
+        ${s.summary ? `<p class="txt">${esc(s.summary)}</p>` : `<p class="txt none">The source ran a headline only. Copy the link below to read the full report.</p>`}
+        <div class="foot"><span>Verify</span><button class="cp" id="cp" type="button">Copy source link</button></div>
+      </article></div>
     <div class="hint">${i===0?"Swipe to turn the page":""}</div>
-    <div class="navrow"><button class="nav" id="prev" ${i?"":"disabled"}>← Back</button><button class="nav" id="next">${i===deck.length-1?"Finish":"Next →"}</button></div>`;
+    <div class="nav"><button class="b" id="prev" ${i?"":"disabled"}>← Back</button><span class="f" aria-hidden="true">${i+1} of ${deck.length}</span><button class="n" id="next">${i===deck.length-1?"Finish →":"Next →"}</button></div>`;
   $("#prev").onclick = () => go(-1); $("#next").onclick = () => go(1);
   swipe($("#card"));
   // No tap-through to the source on purpose: you copy it and check it yourself in a browser.
@@ -227,17 +311,29 @@ function render(kind = "enter"){
 
 function go(d){ i = Math.max(0, i + d); buzz(); render("enter"); }
 
+// Swipe left = next, right = back. touch-action:pan-y (set on the card and everything in it)
+// lets the browser keep vertical scrolling and hands horizontal drags to this code.
 function swipe(el){
-  let x0 = null, dx = 0;
-  el.onpointerdown = e => { if (e.target.closest("button")) return; x0 = e.clientX; dx = 0; el.classList.add("drag"); el.classList.remove("enter","first"); el.setPointerCapture(e.pointerId); };
-  el.onpointermove = e => { if (x0 === null) return; dx = e.clientX - x0; el.style.transform = `translateX(${dx}px) rotate(${dx/25}deg)`; el.style.opacity = 1 - Math.min(Math.abs(dx)/500, .5); };
+  let x0 = null, dx = 0, t0 = 0;
+  el.onpointerdown = e => {
+    if (e.target.closest("button")) return;
+    x0 = e.clientX; dx = 0; t0 = performance.now();
+    el.classList.add("drag"); el.classList.remove("enter","first"); el.setPointerCapture(e.pointerId);
+  };
+  el.onpointermove = e => {
+    if (x0 === null) return;
+    dx = e.clientX - x0;
+    el.style.transform = `translateX(${dx}px) rotate(${dx/28}deg)`;
+    el.style.opacity = 1 - Math.min(Math.abs(dx)/520, .45);
+  };
   const end = () => {
     if (x0 === null) return; x0 = null; el.classList.remove("drag");
-    if (Math.abs(dx) > 90) {
+    const speed = Math.abs(dx) / Math.max(1, performance.now() - t0);
+    if (Math.abs(dx) > 80 || (speed > .5 && Math.abs(dx) > 30)) {
       const dir = dx < 0 ? 1 : -1;
       if (dir === -1 && i === 0) { el.style.transform = ""; el.style.opacity = ""; return; }
-      el.style.transform = `translateX(${dx<0?-600:600}px) rotate(${dx<0?-18:18}deg)`; el.style.opacity = 0;
-      setTimeout(() => go(dir), 220);
+      el.style.transform = `translateX(${dx<0?-620:620}px) rotate(${dx<0?-16:16}deg)`; el.style.opacity = 0;
+      setTimeout(() => go(dir), 200);
     } else { el.style.transform = ""; el.style.opacity = ""; }
   };
   el.onpointerup = end; el.onpointercancel = end;
@@ -250,7 +346,7 @@ addEventListener("keydown", e => {
 
 function done(){
   const when = new Date(data.generated).toLocaleString([], {weekday:"long", hour:"numeric", minute:"2-digit"});
-  main.innerHTML = `<div class="center"><div class="thirty" aria-hidden="true">— 30 —</div><h2 class="late">That's the paper.</h2><p class="late">Nothing more until tomorrow's edition.<br><small>Printed ${esc(when)}</small></p></div>
+  main.innerHTML = `<div class="center"><div class="thirty" aria-hidden="true">— 30 —</div><h2 class="late">That's the paper.</h2><p class="late">Nothing more until tomorrow's edition.<span class="small">Printed ${esc(when)}</span></p></div>
     <button class="go" id="back">Read it again</button>`;
   $("#back").onclick = () => { i = 0; render("first"); };
 }
